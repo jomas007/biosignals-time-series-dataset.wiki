@@ -50,7 +50,7 @@ Removing the landmark from the source folder
 
 If there are errors while extracting features from YouTube, you'll need to update the youtube_dl and pafy packages. Just follow the instructions below:
 
-- Editing [this file](\anaconda3\envs\<my_env>\Lib\site-packages\youtube_dl\extractor\youtube.py) in line 1794 as follows:
+- Editing this file: \anaconda3\envs\<my_env>\Lib\site-packages\youtube_dl\extractor\youtube.py in line 1794 as follows:
 
     Replace:
 
@@ -60,7 +60,7 @@ If there are errors while extracting features from YouTube, you'll need to updat
 
         1794: 'uploader_id': self._search_regex(r'/(?:channel|user)/([^/?&#]+)', owner_profile_url, 'uploader id', fatal=False) if owner_profile_url else None
 
-- Editing [this file](~\anaconda3\envs\<my_env>\Lib\site-packages\pafy\backend_youtube_dl.py) in lines 53 and 54 as follows:
+- Editing this file: \anaconda3\envs\<my_env>\Lib\site-packages\pafy\backend_youtube_dl.py in lines 53 and 54 as follows:
 
     Replace:
 
@@ -122,7 +122,7 @@ Removing the landmark from the source folder
 
 If there are errors while extracting features from YouTube, you'll need to update the youtube_dl and pafy packages. Just follow the instructions below:
 
-- Editing [this file](\anaconda3\envs\<my_env>\Lib\site-packages\youtube_dl\extractor\youtube.py) in line 1794 as follows:
+- Editing this file: \anaconda3\envs\<my_env>\Lib\site-packages\youtube_dl\extractor\youtube.py in line 1794 as follows:
 
     Replace:
 
@@ -132,7 +132,7 @@ If there are errors while extracting features from YouTube, you'll need to updat
 
         1794: 'uploader_id': self._search_regex(r'/(?:channel|user)/([^/?&#]+)', owner_profile_url, 'uploader id', fatal=False) if owner_profile_url else None
 
-- Editing [this file](~\anaconda3\envs\<my_env>\Lib\site-packages\pafy\backend_youtube_dl.py) in lines 53 and 54 as follows:
+- Editing this file: \anaconda3\envs\<my_env>\Lib\site-packages\pafy\backend_youtube_dl.py in lines 53 and 54 as follows:
 
     Replace:
 
