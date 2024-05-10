@@ -85,7 +85,7 @@ Landmarks time series with interpolated discontinuities [VD_FEATURES_L2.CSV](htt
 
 
 <div align="center">
-  <img src="./images/blocks_description_imgs/g2.jpg"  alt="g2" width="130"/>
+  <img src="https://github.com/jomas007/biosignals-time-series-dataset/blob/main/images/blocks_description_imgs/g2.jpg"  alt="g2" width="130"/>
   <p>Figure 3 - Raw face landmarks extracted</p>
 </div>
 
