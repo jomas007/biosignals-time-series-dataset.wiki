@@ -1,0 +1,136 @@
+# Data generation flow
+
+## Indexer
+
+The Indexer Module performs the indexing of videos from two sources, YouTube and Local, while also extracting the [initial characteristics](#basic-information-will-be-saved-into-the-vd_infocsv-file) of the videos. This block is divided in two modules, YouTube Video Indexer and Local Indexer.
+
+### Online Video Indexer Module
+
+This module allows users to add links to the [NEW_VIDEO_LIST.LST](./Video-Source/in_YT-List/NEW_VIDEO_LIST.LST) file, which will then be indexed.
+
+#### Input
+
+- A file containing a [list of links](./Video-Source/in_YT-List/NEW_VIDEO_LIST.LST) to YouTube videos
+
+#### Output
+
+- In each video folder, a file named [VD_INFO.CSV](./Dataset/DD-Local/VD_D_0000000001/VD_INFO.CSV) is added, which aggregates [basic information](#basic-information-will-be-saved-into-the-vd_infocsv-file) throughout the video qualification process.
+
+### Local Video Indexer Module
+
+Users can place videos with unique names in the [video source folder](./Video-Source/in_DD-Local/), and the module will automatically index all the videos.
+
+#### Input
+
+- A [video source folder](./Video-Source/in_DD-Local/) containing videos in .mp4 format downloaded locally.
+
+#### Output
+
+- In each video folder, a file named [VD_INFO.CSV](./Dataset/DD-Local/VD_D_0000000001/VD_INFO.CSV) is added, which aggregates [basic information](#basic-information-will-be-saved-into-the-vd_infocsv-file) throughout the video qualification process.
+
+##### Basic Information will be saved into the [VD_INFO.CSV](./Dataset/DD-Local/VD_D_0000000001/VD_INFO.CSV) file
+
+- video_id: Video ID
+- origin_vid: Video origin, either local (D) or youtube (y)
+- process_status: Processing stage (I) (L)
+- link_video: Video link or name (if locally downloaded)
+- height_vid: Video height in pixels
+- width_vid: Video width in pixels
+- duration_vid: Video duration in seconds
+- fps_vid: Video FPS
+- total_frames: Total number of frames in the video
+- time_step_fr: Frame update frequency
+
+## Feature Extractor
+
+The Feature Extractor Module extracts primary and [raw landmarks](./images/blocks_description_imgs/g2.jpg) for each frame of videos indexed in YouTube and Local folders.
+
+### Input
+
+- File containing information for each video [VD_INFO.CSV](./Dataset/DD-Local/VD_D_0000000001/VD_INFO.CSV).
+
+<div align="center">
+  <img src="./images/blocks_description_imgs/g1.jpg" alt="g1.png" width="130"/>
+  <p>Figure 1 - Example of video frame</p>
+</div>
+
+### Output
+
+File containing frame-by-frame extraction, [VD_FEATURES_L1.CSV](./Dataset/DD-Local/VD_D_0000000001/VD_FEATURES_L1.CSV), with the 68 points describing the face based on [DLIB](https://dlib.net/).
+
+<div align="center">
+  <img src="./images/blocks_description_imgs/g2.jpg" alt="souza6" width="130"/>
+  <p>Figure 2 - Raw face landmarks extracted</p>
+</div>
+
+## Video Adjuster Module
+
+The Video Adjuster Module analyzes temporal discontinuities between frames, characterizes them, and performs interpolations to correct them. The limit of frames that will be interpolated is by default 5, but it can be changed on the [source code](./03%20-%20Video%20Adjuster/301%20-%20Descontinuity%20Interpolator.ipynb). If the discontinuity if above the frame limit, then the series are considered different, and they will be separated.
+
+### Input
+
+- Raw landmarks extracted series [VD_FEATURES_L1.CSV](./Dataset/DD-Local/VD_D_0000000001/VD_FEATURES_L1.CSV)
+
+### Output
+
+- Landmarks extracted series with discontinuities interpolated [VD_FEATURES_L2.CSV](./Dataset/DD-Local/VD_D_0000000001/VD_FEATURES_L2.CSV)
+
+## Measure Maker
+
+The Measure Maker Module standardizes measurements based on [FACS](https://www.paulekman.com/facial-action-coding-system/) fundamentals and extracts [22 measures](./images/blocks_description_imgs/table4.jpg) transformed into time series.
+
+### Inputs
+
+Landmarks time series with interpolated discontinuities [VD_FEATURES_L2.CSV](./Dataset/DD-Local/VD_D_0000000001/VD_FEATURES_L2.CSV)
+
+
+<div align="center">
+  <img src="./images/blocks_description_imgs/g2.jpg"  alt="g2" width="130"/>
+  <p>Figure 3 - Raw face landmarks extracted</p>
+</div>
+
+### Outputs
+
+Time series with [22 measures](./images/blocks_description_imgs/table4.jpg) each, resulting in the following file [VD_MEASURE_L0.CSV](./Dataset/DD-Local/VD_D_0000000001/VD_MEASURE_L0.CSV)
+
+
+<div align="center">
+  <img src="./images/blocks_description_imgs/g4.jpg" alt="g4" width="130"/>
+  <p>Figure 4 - Face landmarks measures extracted</p>
+</div>
+
+## Labeling and Qualification Flow
+
+### Manual Labeler (Flow B)
+
+Performs [indexation](#indexer), [extraction](#feature-extractor), and [measurements](#measure-maker) on [reference videos](./Video-Source/in_REF-Gold/) (seed) containing intervals of previously cataloged expression events. There are two sources of origin for these videos, one is from known repositories in the community like ([color-k](https://scikit-learn.org/stable/auto_examples/cluster/plot_color_quantization.html), etc), the other is from visual and temporal observation with respective tagging of events in videos from the own database of this research.
+
+#### Input
+
+- Small duration videos, called [reference videos](./Video-Source/in_REF-Gold/a-s1.mp4), only with the expression (**smile**, for example).
+
+#### Output
+
+- Multivariate time series corresponding to the [video labeled](./Dataset/REF-Gold-Label/VD_R_0000000001/VD_LABELED_L0.CSV).
+
+## Automatic Labeler
+
+From the previously cataloged [reference patterns](./Dataset/REF-Gold-Label/VD_R_0000000001/) and transformed into time series (seeds), performs an automatic search for similar ones in the raw data mass created in [Flow A](#indexer) and performs labeling, creating the [labeled files](./Dataset/DD-Local/VD_D_0000000001/VD_LABELED_L0.CSV) of the proposed dataset in this research for future training.
+
+<div align="center">
+  <img src="./images/blocks_description_imgs/souza10.jpg" alt="g4" width="700"/>
+  <p>Figure 5 - Labeling process, 1 representing the seeds, 2 representing the measurement time series and 3 representing the labeled series.</p>
+</div>
+
+### Inputs
+
+- File with FACS measures extracted from [VD_MEASURE_L0.CSV](./Dataset/DD-Local/VD_D_0000000001/VD_MEASURE_L0.CSV), represented by 2 in [Figure 5](./images/blocks_description_imgs/souza10.jpg) above.
+- Cataloged references at [flow B](#manual-labeler-flow-b) ([seed](./Dataset/REF-Gold-Label/VD_R_0000000001/VD_LABELED_L0.CSV)), represented by 1 in [Figure 5](./images/blocks_description_imgs/souza10.jpg) above.
+
+### Outputs
+
+- Labeled series stored in [VD_LABELED_L0.CSV](./Dataset/DD-Local/VD_D_0000000001/VD_LABELED_L0.CSV) and represented by 3 in [Figure 5](./images/blocks_description_imgs/souza10.jpg) above.
+
+## References
+
+[Color k](https://scikit-learn.org/stable/auto_examples/cluster/plot_color_quantization.html)
