@@ -26,7 +26,7 @@ Activate the environment
 
 Install conda packages
 
-    conda install -c conda-forge dlib opencv numpy pandas matplotlib imutils
+    conda install -c conda-forge dlib opencv numpy pandas matplotlib imutils stumpy plotly
 
 Install pip packages
 
@@ -98,7 +98,7 @@ Activate the environment
 
 Install conda packages
 
-    conda install -c conda-forge dlib opencv numpy pandas matplotlib imutils stumpy
+    conda install -c conda-forge dlib opencv numpy pandas matplotlib imutils stumpy plotly
 
 Install pip packages
 
