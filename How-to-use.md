@@ -4,7 +4,7 @@
 
 The process to run the application is pretty simple, just need to go at each block and run the jupyter notebook located in it.
 
-## Do your self
+## Do it your self
 
 If you want to use your own videos from locally or online sources follow the following steps
 
