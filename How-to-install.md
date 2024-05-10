@@ -90,7 +90,7 @@ Create a conda environment (Here an environment called "**my-env**" will be used
 
     conda create --name my-env python=3.12 pip cmake ipython jupyter
 
-#### Restart your terminal window to proceed
+#### After restarting your terminal window, run the last following commands
 
 Activate the environment
 
@@ -98,7 +98,7 @@ Activate the environment
 
 Install conda packages
 
-    conda install -c conda-forge dlib opencv numpy pandas matplotlib imutils
+    conda install -c conda-forge dlib opencv numpy pandas matplotlib imutils stumpy
 
 Install pip packages
 
