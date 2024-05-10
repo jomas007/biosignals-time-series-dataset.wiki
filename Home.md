@@ -11,7 +11,7 @@ To perform the extraction, analysis, and interpretation of human biosignals usin
 In the context of video image processing, the conventional technological route is presented in Figure 1 by flow 1. This approach is the most used because it focuses on multilayer detection and the use of neural networks in the image domain. On the other hand, this research addresses another route, 2, which creates computational structures that extract and normalize the information of interest and perform analyses in the domain of time series.
 
 <div align="center">
-  <img src="./images/README_imgs/rect7.png" alt="souza94" width="400"/>
+  <img src="https://github.com/jomas007/biosignals-time-series-dataset/blob/main/images/README_imgs/rect7.png" alt="souza94" width="400"/>
   <p>Figure 1 - Approach 1 deals with neural networks in the image domain and 2 focuses on neural network processing in the domain of multivariate time series.</p>
 </div>
 
@@ -26,7 +26,7 @@ In general terms, the ideal computational solution in the approach presented abo
 5. Perform analyses, cross-links, and correlations with real-world events.
 
 <div align="center">
-  <img src="./images/README_imgs/rect11.png" alt="souza1" width="500"/>
+  <img src="https://github.com/jomas007/biosignals-time-series-dataset/blob/main/images/README_imgs/rect11.png" alt="souza1" width="500"/>
   <p>Figure 2 - Functionalities and requirements of the proposed computational system.</p>
 </div>
 
@@ -42,7 +42,7 @@ For the constitution of the dataset, the following stages were listed:
 In Figure 3 below, the main modules comprising the two stages (A and B) are indicated.
 
 <div align="center">
-  <img src="./images/README_imgs/rect13.png" alt="souza2" width="650"/>
+  <img src="https://github.com/jomas007/biosignals-time-series-dataset/blob/main/images/README_imgs/rect13.png" alt="souza2" width="650"/>
   <p>Figure 3 - Dataset Stages, A represents the raw data generation and B the Labeling and Qualification flow.</p>
 </div>
 
