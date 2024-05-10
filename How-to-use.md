@@ -33,7 +33,7 @@ If you want to use your own videos from locally or online sources follow the fol
 ### Automatic labeler
 
 - For this module you need to go to [this notebook](https://github.com/jomas007/biosignals-time-series-dataset/blob/main/06%20-%20Automatic%20Labeler/01-Automatic-Pattern-Search.ipynb), at the fourth code cell and select witch label name you want to find on the videos.
-- After that, will be created a [VD_LABELED_L0.CSV](./Dataset/DD-Local/VD_D_0000000001/VD_LABELED_L0.CSV) file in every video folder with the occurrences of the seed you searched for.
+- After that, will be created a [VD_LABELED_L0.CSV](https://github.com/jomas007/biosignals-time-series-dataset/blob/main/Dataset/DD-Local/VD_D_0000000001/VD_LABELED_L0.CSV) file in every video folder with the occurrences of the seed you searched for.
 - To check if the seed is present in a video just go to [VD_LABELED_L0.CSV](https://github.com/jomas007/biosignals-time-series-dataset/blob/main/Dataset/DD-Local/VD_D_0000000001/VD_LABELED_L0.CSV) file of your video, at the last column on the right and scroll down, if the seed was located, it will appear like in the Figure 1 at the frames it was found.
 
 <div align="center">
