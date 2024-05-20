@@ -4,6 +4,11 @@
 
 The Indexer Module performs the indexing of videos from two sources, YouTube and Local, while also extracting the [initial characteristics](#basic-information-will-be-saved-into-the-vd_infocsv-file) of the videos. This block is divided in two modules, YouTube Video Indexer and Local Indexer.
 
+<div align="center">
+  <img src="https://github.com/jomas007/biosignals-time-series-dataset/blob/main/images/blocks_description_imgs/Indexer_img.png" alt="g1.png" width="770"/>
+  <p>Figure 1: Example of video indexing</p>
+</div>
+
 ### Online Video Indexer Module
 
 This module allows users to add links to the [NEW_VIDEO_LIST.LST](https://github.com/jomas007/biosignals-time-series-dataset/blob/main/Video-Source/in_YT-List/NEW_VIDEO_LIST.LST) file, which will then be indexed.
@@ -43,29 +48,29 @@ Users can place videos with unique names in the [video source folder](https://gi
 
 ## Feature Extractor
 
-The Feature Extractor Module extracts primary and [raw landmarks](https://github.com/jomas007/biosignals-time-series-dataset/blob/main/images/blocks_description_imgs/g2.jpg) for each frame of videos indexed in YouTube and Local folders.
+The Feature Extractor Module extracts primary and [raw landmarks](https://github.com/jomas007/biosignals-time-series-dataset/blob/main/images/blocks_description_imgs/g2.jpg) for each frame of videos indexed on YouTube and Local folders.
+
+<div align="center">
+  <img src="https://github.com/jomas007/biosignals-time-series-dataset/blob/main/images/blocks_description_imgs/Feature_extractor_img.png" alt="g1.png" width="770"/>
+  <p>Figure 2: Example of feature extraction</p>
+</div>
 
 ### Input
 
-- File containing information for each video [VD_INFO.CSV](https://github.com/jomas007/biosignals-time-series-dataset/blob/main/Dataset/DD-Local/VD_D_0000000001/VD_INFO.CSV).
-
-<div align="center">
-  <img src="https://github.com/jomas007/biosignals-time-series-dataset/blob/main/images/blocks_description_imgs/g1.jpg" alt="g1.png" width="130"/>
-  <p>Figure 1 - Example of video frame</p>
-</div>
+- File containing information of each video, [VD_INFO.CSV](https://github.com/jomas007/biosignals-time-series-dataset/blob/main/Dataset/DD-Local/VD_D_0000000001/VD_INFO.CSV), and the video frames.
 
 ### Output
 
 File containing frame-by-frame extraction, [VD_FEATURES_L1.CSV](https://github.com/jomas007/biosignals-time-series-dataset/blob/main/Dataset/DD-Local/VD_D_0000000001/VD_FEATURES_L1.CSV), with the 68 points describing the face based on [DLIB](https://dlib.net/).
 
-<div align="center">
-  <img src="https://github.com/jomas007/biosignals-time-series-dataset/blob/main/images/blocks_description_imgs/g2.jpg" alt="souza6" width="130"/>
-  <p>Figure 2 - Raw face landmarks extracted</p>
-</div>
-
 ## Video Adjuster Module
 
 The Video Adjuster Module analyzes temporal discontinuities between frames, characterizes them, and performs interpolations to correct them. The limit of frames that will be interpolated is by default 5, but it can be changed on the [source code](https://github.com/jomas007/biosignals-time-series-dataset/blob/main/03%20-%20Video%20Adjuster/301%20-%20Descontinuity%20Interpolator.ipynb). If the discontinuity if above the frame limit, then the series are considered different, and they will be separated.
+
+<div align="center">
+  <img src="https://github.com/jomas007/biosignals-time-series-dataset/blob/main/images/blocks_description_imgs/Video_adjuster_img.png" alt="g1.png" width="900"/>
+  <p>Figure 3: Example of video frames interpolation</p>
+</div>
 
 ### Input
 
@@ -79,25 +84,18 @@ The Video Adjuster Module analyzes temporal discontinuities between frames, char
 
 The Measure Maker Module standardizes measurements based on [FACS](https://www.paulekman.com/facial-action-coding-system/) fundamentals and extracts [22 measures](https://github.com/jomas007/biosignals-time-series-dataset/blob/main/images/blocks_description_imgs/table4.jpg) transformed into time series.
 
+<div align="center">
+  <img src="https://github.com/jomas007/biosignals-time-series-dataset/blob/main/images/blocks_description_imgs/Measure_maker_img.png" alt="g1.png" width="900"/>
+  <p>Figure 4: Example of measures making</p>
+</div>
+
 ### Inputs
 
 Landmarks time series with interpolated discontinuities [VD_FEATURES_L2.CSV](https://github.com/jomas007/biosignals-time-series-dataset/blob/main/Dataset/DD-Local/VD_D_0000000001/VD_FEATURES_L2.CSV)
 
-
-<div align="center">
-  <img src="https://github.com/jomas007/biosignals-time-series-dataset/blob/main/images/blocks_description_imgs/g2.jpg"  alt="g2" width="130"/>
-  <p>Figure 3 - Raw face landmarks extracted</p>
-</div>
-
 ### Outputs
 
 Time series with [22 measures](https://github.com/jomas007/biosignals-time-series-dataset/blob/main/images/blocks_description_imgs/table4.jpg) each, resulting in the following file [VD_MEASURE_L0.CSV](https://github.com/jomas007/biosignals-time-series-dataset/blob/main/Dataset/DD-Local/VD_D_0000000001/VD_MEASURE_L0.CSV)
-
-
-<div align="center">
-  <img src="https://github.com/jomas007/biosignals-time-series-dataset/blob/main/images/blocks_description_imgs/g4.jpg" alt="g4" width="130"/>
-  <p>Figure 4 - Face landmarks measures extracted</p>
-</div>
 
 ## Labeling and Qualification Flow
 
@@ -107,7 +105,7 @@ Performs [indexation](#indexer), [extraction](#feature-extractor), and [measurem
 
 #### Input
 
-- Small duration videos, called [reference videos](https://github.com/jomas007/biosignals-time-series-dataset/tree/main/Video-Source/in_REF-Gold/), only with the expression (**smile**, for example).
+- Seeds, called [reference videos](https://github.com/jomas007/biosignals-time-series-dataset/tree/main/Video-Source/in_REF-Gold/), only with the expression (**smile**, for example).
 
 #### Output
 
@@ -118,8 +116,8 @@ Performs [indexation](#indexer), [extraction](#feature-extractor), and [measurem
 From the previously cataloged [reference patterns](./Dataset/REF-Gold-Label/VD_R_0000000001/) and transformed into time series (seeds), performs an automatic search for similar ones in the raw data mass created in [Flow A](#indexer) and performs labeling, creating the [labeled files](https://github.com/jomas007/biosignals-time-series-dataset/blob/main/Dataset/DD-Local/VD_D_0000000001/VD_LABELED_L0.CSV) of the proposed dataset in this research for future training.
 
 <div align="center">
-  <img src="https://github.com/jomas007/biosignals-time-series-dataset/blob/main/images/blocks_description_imgs/souza10.jpg" alt="g4" width="700"/>
-  <p>Figure 5 - Labeling process, 1 representing the seeds, 2 representing the measurement time series and 3 representing the labeled series.</p>
+  <img src="https://github.com/jomas007/biosignals-time-series-dataset/blob/main/images/blocks_description_imgs/Automatic_labeler_img.png" alt="g4" width="700"/>
+  <p>Figure 5: Labeling process, 1 representing the seeds, 2 representing the measurement time series and 3 representing the labeled series.</p>
 </div>
 
 ### Inputs
