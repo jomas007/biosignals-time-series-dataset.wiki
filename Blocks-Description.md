@@ -46,6 +46,10 @@ Users can place videos with unique names in the [video source folder](https://gi
 - total_frames: Total number of frames in the video
 - time_step_fr: Frame update frequency
 
+### Indexer Visualization
+
+If you want to check how the indexer works, just go at [this notebook](https://github.com/jomas007/biosignals-time-series-dataset/blob/main/00-Visualizers/01-Indexer-visualizer.ipynb) and run all the cells.
+
 ## Feature Extractor
 
 The Feature Extractor Module extracts primary and [raw landmarks](https://github.com/jomas007/biosignals-time-series-dataset/blob/main/images/blocks_description_imgs/g2.jpg) for each frame of videos indexed on YouTube and Local folders.
@@ -62,6 +66,10 @@ The Feature Extractor Module extracts primary and [raw landmarks](https://github
 ### Output
 
 File containing frame-by-frame extraction, [VD_FEATURES_L1.CSV](https://github.com/jomas007/biosignals-time-series-dataset/blob/main/Dataset/DD-Local/VD_D_0000000001/VD_FEATURES_L1.CSV), with the 68 points describing the face based on [DLIB](https://dlib.net/).
+
+### Feature extractor Visualization
+
+If you want to check how the feature extractor process works, just go at [this notebook](https://github.com/jomas007/biosignals-time-series-dataset/blob/main/00-Visualizers/02-Feature-Visualizer.ipynb) and run all the cells.
 
 ## Video Adjuster Module
 
@@ -80,6 +88,10 @@ The Video Adjuster Module analyzes temporal discontinuities between frames, char
 
 - Landmarks extracted series with discontinuities interpolated [VD_FEATURES_L2.CSV](https://github.com/jomas007/biosignals-time-series-dataset/blob/main/Dataset/DD-Local/VD_D_0000000001/VD_FEATURES_L2.CSV)
 
+### Video adjuster Visualization
+
+If you want to check how the video adjuster process works, just go at [this notebook](https://github.com/jomas007/biosignals-time-series-dataset/blob/main/00-Visualizers/03-video-adjuster-visualizer.ipynb) and run all the cells.
+
 ## Measure Maker
 
 The Measure Maker Module standardizes measurements based on [FACS](https://www.paulekman.com/facial-action-coding-system/) fundamentals and extracts [22 measures](https://github.com/jomas007/biosignals-time-series-dataset/blob/main/images/blocks_description_imgs/table4.jpg) transformed into time series.
@@ -96,6 +108,10 @@ Landmarks time series with interpolated discontinuities [VD_FEATURES_L2.CSV](htt
 ### Outputs
 
 Time series with [22 measures](https://github.com/jomas007/biosignals-time-series-dataset/blob/main/images/blocks_description_imgs/table4.jpg) each, resulting in the following file [VD_MEASURE_L0.CSV](https://github.com/jomas007/biosignals-time-series-dataset/blob/main/Dataset/DD-Local/VD_D_0000000001/VD_MEASURE_L0.CSV)
+
+### Measure making Visualization
+
+If you want to check how the measure making process works, just go at [this notebook](https://github.com/jomas007/biosignals-time-series-dataset/blob/main/00-Visualizers/04-Measure-visualizer.ipynb) and run all the cells.
 
 ## Labeling and Qualification Flow
 
@@ -128,6 +144,24 @@ From the previously cataloged [reference patterns](./Dataset/REF-Gold-Label/VD_R
 ### Outputs
 
 - Labeled series stored in [VD_LABELED_L0.CSV](https://github.com/jomas007/biosignals-time-series-dataset/blob/main/Dataset/DD-Local/VD_D_0000000001/VD_LABELED_L0.CSV) and represented by 3 in [Figure 5](https://github.com/jomas007/biosignals-time-series-dataset/blob/main/images/blocks_description_imgs/souza10.jpg) above.
+
+### Automatic labeler Visualization
+
+If you want to check how the automatic labeler process works, just go at [this notebook](https://github.com/jomas007/biosignals-time-series-dataset/blob/main/00-Visualizers/05-Automatic-visualizer.ipynb) and run all the cells.
+
+## Neural network
+
+From the labeled videos by the [automatic labeler](https://github.com/jomas007/biosignals-time-series-dataset/blob/main/06%20-%20Automatic%20Labeler/01-Automatic-Pattern-Search.ipynb) we can train a neural network using tensorflow for predicting the emotion at any other video who will be used as the input for the inference.
+
+### Input
+
+#### Training
+
+- All the labeled videos at [Dataset folder](https://github.com/jomas007/biosignals-time-series-dataset/tree/main/Dataset)
+
+#### Inference
+
+- Any other video you want to check if that emotions are in there. For this process you need to insert your video into the [Dataset folder](https://github.com/jomas007/biosignals-time-series-dataset/tree/main/Dataset), run all the process for it (Indexer, Feature extraction, Video adjuster, Measure making, automatic labeler) and them insert it's CSV file at the second cell of [this notebook](https://github.com/jomas007/biosignals-time-series-dataset/tree/main/08-Neural-Network/02-Inferece-Neural-Network.ipynb).
 
 ## References
 
