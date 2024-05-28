@@ -30,7 +30,7 @@ Install conda packages
 
 Install pip packages
 
-    pip install youtube_dl==2021.12.17 pafy==0.5.5 moviepy==1.0.3 notebook
+    pip install youtube_dl==2021.12.17 pafy==0.5.5 moviepy==1.0.3 notebook dash tensorflow sckit-learn
 
 Download the landmark model
 
@@ -45,6 +45,12 @@ Copying the landmark model into the folders where it will be needed
 Removing the landmark from the source folder
 
     del shape_predictor_68_face_landmarks.dat
+
+## Using Tensorflow for GPU on Windows
+
+If you want to use tensorflow on your GPU for training and making inferences at the neural net, just follow the installation guide here bellow.
+
+[Tensorflow installation guide](https://www.tensorflow.org/install/pip#windows-native)
 
 ## Running errors on windows
 
@@ -102,7 +108,7 @@ Install conda packages
 
 Install pip packages
 
-    pip install youtube_dl==2021.12.17 pafy==0.5.5 moviepy==1.0.3 notebook
+    pip install youtube_dl==2021.12.17 pafy==0.5.5 moviepy==1.0.3 notebook dash tensorflow sckit-learn
 
 Download the landmark model
 
@@ -117,6 +123,12 @@ Copying the landmark model into the folders where it will be needed
 Removing the landmark from the source folder
 
     rm shape_predictor_68_face_landmarks.dat
+
+## Using Tensorflow for GPU on Linux
+
+If you want to use tensorflow on your GPU for training and making inferences at the neural net, just follow the installation guide here bellow.
+
+[Tensorflow installation guide](https://www.tensorflow.org/install/pip)
 
 ## Running errors on linux
 
