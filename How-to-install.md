@@ -12,47 +12,9 @@ Open an Anaconda Terminal
 
 - Press the `windows key` at your keyboard and type 'anaconda terminal' and them press `enter`.
 
-Update Conda packages
+Go to the ***[conda packages installation](#conda-packages-installation)*** to proceed installing all the packages.
 
-    conda update --all
-
-Create a conda environment (Here an environment called "**my-env**" will be used to install the packages)
-
-    conda create --name my-env python=3.12 pip cmake ipython jupyter
-
-Activate the environment
-
-    conda activate my-env
-
-Install conda packages
-
-    conda install -c conda-forge dlib opencv numpy pandas matplotlib imutils stumpy plotly
-
-Install pip packages
-
-    pip install youtube_dl==2021.12.17 pafy==0.5.5 moviepy==1.0.3 notebook dash tensorflow sckit-learn
-
-Download the landmark model
-
-    curl -O http://dlib.net/files/shape_predictor_68_face_landmarks.dat.bz2
-    bzip2 -d shape_predictor_68_face_landmarks.dat.bz2
-
-Copying the landmark model into the folders where it will be needed
-
-    copy shape_predictor_68_face_landmarks.dat "02 - Feature Extraction\"
-    copy shape_predictor_68_face_landmarks.dat "05 - Manual Labeler\"
-
-Removing the landmark from the source folder
-
-    del shape_predictor_68_face_landmarks.dat
-
-## Using Tensorflow for GPU on Windows
-
-If you want to use tensorflow on your GPU for training and making inferences at the neural net, just follow the installation guide here bellow.
-
-[Tensorflow installation guide](https://www.tensorflow.org/install/pip#windows-native)
-
-## Running errors on windows
+### Running errors on windows
 
 If there are errors while extracting features from YouTube, you'll need to update the youtube_dl and pafy packages. Just follow the instructions below:
 
@@ -80,57 +42,18 @@ If there are errors while extracting features from YouTube, you'll need to updat
 
 ## Linux
 
-### Using anaconda to create an environment on Linux and installing the packages
+### Using Miniconda to create an environment on Linux and installing the packages
 
-Install Anaconda
+Install Miniconda
 
-    wget https://repo.anaconda.com/archive/Anaconda3-2024.02-1-Linux-x86_64.sh
-    bash Anaconda3-2024.02-1-Linux-x86_64.sh -u
-    rm Anaconda3-2024.02-1-Linux-x86_64.sh
+    wget https://repo.anaconda.com/miniconda/Miniconda3-latest-Linux-x86_64.sh
+    sudo chmod 777 Miniconda3-latest-Linux-x86_64.sh
+    ./Miniconda3-latest-Linux-x86_64.sh
+    rm Miniconda3-latest-Linux-x86_64.sh
 
-Update Conda packages
+Go to the ***[conda packages installation](#conda-packages-installation)*** to proceed installing all the packages.
 
-    conda update --all
-
-Create a conda environment (Here an environment called "**my-env**" will be used to install the packages)
-
-    conda create --name my-env python=3.12 pip cmake ipython jupyter
-
-#### After restarting your terminal window, run the last following commands
-
-Activate the environment
-
-    conda activate my-env
-
-Install conda packages
-
-    conda install -c conda-forge dlib opencv numpy pandas matplotlib imutils stumpy plotly
-
-Install pip packages
-
-    pip install youtube_dl==2021.12.17 pafy==0.5.5 moviepy==1.0.3 notebook dash tensorflow sckit-learn
-
-Download the landmark model
-
-    wget http://dlib.net/files/shape_predictor_68_face_landmarks.dat.bz2
-    bzip2 -d shape_predictor_68_face_landmarks.dat.bz2
-
-Copying the landmark model into the folders where it will be needed
-
-    cp shape_predictor_68_face_landmarks.dat 02\ -\ Feature\ Extraction/
-    cp shape_predictor_68_face_landmarks.dat 05\ -\ Manual\ Labeler/
-
-Removing the landmark from the source folder
-
-    rm shape_predictor_68_face_landmarks.dat
-
-## Using Tensorflow for GPU on Linux
-
-If you want to use tensorflow on your GPU for training and making inferences at the neural net, just follow the installation guide here bellow.
-
-[Tensorflow installation guide](https://www.tensorflow.org/install/pip)
-
-## Running errors on linux
+### Running errors on linux
 
 If there are errors while extracting features from YouTube, you'll need to update the youtube_dl and pafy packages. Just follow the instructions below:
 
@@ -155,3 +78,49 @@ If there are errors while extracting features from YouTube, you'll need to updat
 
         53: self._likes = self._ydl_info.get('like_count', 0)
         54: self._dislikes = self._ydl_info.get('dislike_count', 0)
+
+## Conda packages installation
+
+Update Conda packages
+
+    conda update --all
+
+Create a conda environment (Here an environment called "**my-env**" will be used to install the packages)
+
+    conda create --name my-env python=3.8 pip cmake ipython jupyter
+
+Activate the environment
+
+    conda activate my-env
+
+Install conda packages
+
+    conda install -c conda-forge dlib opencv numpy pandas matplotlib imutils stumpy plotly
+
+Install pip packages
+
+    pip install youtube_dl==2021.12.17 pafy==0.5.5 moviepy==1.0.3 notebook dash tensorflow sckit-learn imbalanced-learn optuna
+
+Download the landmark model
+
+    curl -O http://dlib.net/files/shape_predictor_68_face_landmarks.dat.bz2
+    bzip2 -d shape_predictor_68_face_landmarks.dat.bz2
+
+Copying the landmark model into the folders where it will be needed
+
+    copy shape_predictor_68_face_landmarks.dat "02 - Feature Extraction\"
+    copy shape_predictor_68_face_landmarks.dat "05 - Manual Labeler\"
+
+Removing the landmark from the source folder
+
+    del shape_predictor_68_face_landmarks.dat
+
+## Using Tensorflow for GPU
+
+If you want to use tensorflow on your GPU for training and making inferences at the neural net, just follow the installation guide here bellow. ***Be sure to choose the correct version of the CUDA tool-kit for your drivers versions.***
+
+[CUDA tool-kit installation archive](https://developer.nvidia.com/cuda-toolkit-archive)
+
+After installing the CUDA tool-kit, run the tensorflow gpu installation for conda (make sure you are at the **my-env** environment previously created)
+
+    conda install -c conda-forge tensorflow-gpu
