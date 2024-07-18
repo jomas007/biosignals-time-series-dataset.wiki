@@ -7,7 +7,7 @@ You can check the summary of the videos used at this project at [this notebook](
 The Indexer Module performs the indexing of videos from two sources, YouTube and Local, while also extracting the [initial characteristics](#basic-information-will-be-saved-into-the-vd_infocsv-file) of the videos. This block is divided in two modules, YouTube Video Indexer and Local Indexer.
 
 <div align="center">
-  <img src="https://github.com/jomas007/biosignals-time-series-dataset/blob/main/images/blocks_description_imgs/Indexer_img.png" alt="g1.png" width="770"/>
+  <img src="https://github.com/jomas007/biosignals-time-series-dataset/blob/main/images/blocks_description_imgs/Indexer_img.png" alt="indexer.png" width="770"/>
   <p>Figure 1: Example of video indexing</p>
 </div>
 
@@ -57,7 +57,7 @@ If you want to check how the indexer works, just go at [this notebook](https://g
 The Feature Extractor Module extracts primary and [raw landmarks](https://github.com/jomas007/biosignals-time-series-dataset/blob/main/images/blocks_description_imgs/g2.jpg) for each frame of videos indexed on YouTube and Local folders.
 
 <div align="center">
-  <img src="https://github.com/jomas007/biosignals-time-series-dataset/blob/main/images/blocks_description_imgs/Feature_extractor_img.png" alt="g1.png" width="770"/>
+  <img src="https://github.com/jomas007/biosignals-time-series-dataset/blob/main/images/blocks_description_imgs/Feature_extractor_img.png" alt="feat_extractor.png" width="770"/>
   <p>Figure 2: Example of feature extraction</p>
 </div>
 
@@ -75,10 +75,12 @@ If you want to check how the feature extractor process works, just go at [this n
 
 ## Video Adjuster Module
 
-The Video Adjuster Module analyzes temporal discontinuities between frames, characterizes them, and performs interpolations to correct them. The limit of frames that will be interpolated is by default 5, but it can be changed on the [source code](https://github.com/jomas007/biosignals-time-series-dataset/blob/main/03%20-%20Video%20Adjuster/301%20-%20Descontinuity%20Interpolator.ipynb). If the discontinuity if above the frame limit, then the series are considered different, and they will be separated.
+The Video Adjuster Module analyzes temporal discontinuities between frames, characterizes them, and performs interpolations to correct them. The limit of frames that will be interpolated is by default 5, but it can be changed on the [source code](https://github.com/jomas007/biosignals-time-series-dataset/blob/main/03%20-%20Video%20Adjuster/301%20-%20Descontinuity%20Interpolator.ipynb). If the discontinuity if above the frame limit, then the series are considered different, and they will be separated. After pursuing the interpolations, this module also performs the spacial normalization at the Z axis and roll rotation.
+
+### Discontinuities interpolation
 
 <div align="center">
-  <img src="https://github.com/jomas007/biosignals-time-series-dataset/blob/main/images/blocks_description_imgs/Video_adjuster_img.png" alt="g1.png" width="900"/>
+  <img src="https://github.com/jomas007/biosignals-time-series-dataset/blob/main/images/blocks_description_imgs/Discontinuity_interpolation.png" alt="Discontinuity_interpolation" width="900"/>
   <p>Figure 3: Example of video frames interpolation</p>
 </div>
 
@@ -90,7 +92,22 @@ The Video Adjuster Module analyzes temporal discontinuities between frames, char
 
 - Landmarks extracted series with discontinuities interpolated [VD_FEATURES_L2.CSV](https://github.com/jomas007/biosignals-time-series-dataset/blob/main/Dataset/DD-Local/VD_D_0000000001/VD_FEATURES_L2.CSV)
 
-### Video adjuster Visualization
+### Spacial normalization
+
+<div align="center">
+  <img src="https://github.com/jomas007/biosignals-time-series-dataset/blob/main/images/blocks_description_imgs/Spacial_normalization.png" alt="Spacial_normalization.png" width="900"/>
+  <p>Figure 4: Example of video frames spacial normalization</p>
+</div>
+
+### Input
+
+- Interpolated landmarks [VD_FEATURES_L2.CSV](https://github.com/jomas007/biosignals-time-series-dataset/blob/main/Dataset/DD-Local/VD_D_0000000001/VD_FEATURES_L2.CSV)
+
+### Output
+
+- Landmarks normalized at Z and roll axis [VD_FEATURES_L3.CSV](https://github.com/jomas007/biosignals-time-series-dataset/blob/main/Dataset/DD-Local/VD_D_0000000001/VD_FEATURES_L3.CSV)
+
+### Video adjuster visualization
 
 If you want to check how the video adjuster process works, just go at [this notebook](https://github.com/jomas007/biosignals-time-series-dataset/blob/main/00%20-%20Visualizers/03%20-%20Video%20adjuster%20visualizer.ipynb) and run all the cells.
 
@@ -99,19 +116,19 @@ If you want to check how the video adjuster process works, just go at [this note
 The Measure Maker Module standardizes measurements based on [FACS](https://www.paulekman.com/facial-action-coding-system/) fundamentals and extracts [22 measures](https://github.com/jomas007/biosignals-time-series-dataset/blob/main/images/blocks_description_imgs/table4.jpg) transformed into time series.
 
 <div align="center">
-  <img src="https://github.com/jomas007/biosignals-time-series-dataset/blob/main/images/blocks_description_imgs/Measure_maker_img.png" alt="g1.png" width="900"/>
+  <img src="https://github.com/jomas007/biosignals-time-series-dataset/blob/main/images/blocks_description_imgs/Measure_maker_img.png" alt="measure_maker.png" width="900"/>
   <p>Figure 4: Example of measures making</p>
 </div>
 
 ### Inputs
 
-Landmarks time series with interpolated discontinuities [VD_FEATURES_L2.CSV](https://github.com/jomas007/biosignals-time-series-dataset/blob/main/Dataset/DD-Local/VD_D_0000000001/VD_FEATURES_L2.CSV)
+Landmarks time series with interpolated discontinuities and spacial normalized [VD_FEATURES_L3.CSV](https://github.com/jomas007/biosignals-time-series-dataset/blob/main/Dataset/DD-Local/VD_D_0000000001/VD_FEATURES_L3.CSV)
 
 ### Outputs
 
-Time series with [22 measures](https://github.com/jomas007/biosignals-time-series-dataset/blob/main/images/blocks_description_imgs/table4.jpg) each, resulting in the following file [VD_MEASURE_L0.CSV](https://github.com/jomas007/biosignals-time-series-dataset/blob/main/Dataset/DD-Local/VD_D_0000000001/VD_MEASURE_L0.CSV)
+Time series with [22 measures](https://github.com/jomas007/biosignals-time-series-dataset/blob/main/images/blocks_description_imgs/table4.jpg) each, resulting in [VD_MEASURE_L0.CSV](https://github.com/jomas007/biosignals-time-series-dataset/blob/main/Dataset/DD-Local/VD_D_0000000001/VD_MEASURE_L0.CSV)
 
-### Measure making Visualization
+### Measure maker visualization
 
 If you want to check how the measure making process works, just go at [this notebook](https://github.com/jomas007/biosignals-time-series-dataset/blob/main/00%20-%20Visualizers/04%20-%20Measure%20visualizer.ipynb) and run all the cells.
 
@@ -131,10 +148,10 @@ Performs [indexation](#indexer), [extraction](#feature-extractor), and [measurem
 
 ## Automatic Labeler
 
-From the previously cataloged [reference patterns](./Dataset/REF-Gold-Label/VD_R_0000000001/) and transformed into time series (seeds), performs an automatic search for similar ones in the raw data mass created in [Flow A](#indexer) and performs labeling, creating the [labeled files](https://github.com/jomas007/biosignals-time-series-dataset/blob/main/Dataset/DD-Local/VD_D_0000000001/VD_LABELED_L0.CSV) of the proposed dataset in this research for future training.
+From the previously cataloged [reference patterns](./Dataset/REF-Gold-Label/VD_R_0000000001/) and transformed into time series (seeds), performs an automatic search for similar ones in the raw data mass created in [Flow A](#indexer) and performs labeling, creating the [labeled files](https://github.com/jomas007/biosignals-time-series-dataset/blob/main/Dataset/DD-Local/VD_D_0000000001/VD_LABELED_L0.CSV) of the proposed dataset in this research for future training. *This matching process is done using the euclidian distance and the stumpy matching algorithm.*
 
 <div align="center">
-  <img src="https://github.com/jomas007/biosignals-time-series-dataset/blob/main/images/blocks_description_imgs/Automatic_labeler_img.png" alt="g4" width="700"/>
+  <img src="https://github.com/jomas007/biosignals-time-series-dataset/blob/main/images/blocks_description_imgs/Automatic_labeler_img.png" alt="automatic_labeler.png" width="700"/>
   <p>Figure 5: Labeling process, 1 representing the seeds, 2 representing the measurement time series and 3 representing the labeled series.</p>
 </div>
 
@@ -151,19 +168,39 @@ From the previously cataloged [reference patterns](./Dataset/REF-Gold-Label/VD_R
 
 If you want to check how the automatic labeler process works, just go at [this notebook](https://github.com/jomas007/biosignals-time-series-dataset/blob/main/00%20-%20Visualizers/05%20-%20Automatic%20Visualizer.ipynb) and run all the cells.
 
+If you want to see the euclidian algorithm results for each sequences, go for [this notebook](./00%20-%20Visualizers//502%20-%20Euclidian%20Plotter.ipynb).
+
 ## Neural network
 
 From the labeled videos by the [automatic labeler](https://github.com/jomas007/biosignals-time-series-dataset/blob/main/06%20-%20Automatic%20Labeler/01-Automatic-Pattern-Search.ipynb) we can train a neural network using tensorflow for predicting the emotion at any other video who will be used as the input for the inference.
 
-### Input
+First we need to Prepare the data from all the labeled videos at [Dataset folder](https://github.com/jomas007/biosignals-time-series-dataset/tree/main/Dataset) at get it together in a single file, witch we called `DATASET_SEQUENCES_x.CSV` ([here](./08%20-%20Neural%20Network/result_sequences/DATASET_SEQUENCES_2.CSV) is an example of this file).
 
-#### Training
+Second we pass the `DATASET_SEQUENCES_x.CSV` through a filter witch will delete the sequences that has a lower similarity between the seed and the marked ones. This marking process can be seen at [this notebook](./00%20-%20Visualizers//502%20-%20Euclidian%20Plotter.ipynb). The filter uses the DTW (dynamic time warping) algorithm to get the association cost for the both series, if this cost is bigger then the maximum, this sequence will be removed from the dataset. The maximum cost can be determined inside the notebook after the name af the column. As the result of this filtering process, a file named like `filtered_sequences_17_m1_30_m3_25_m12_15_e2_20.CSV` will be created. This filename description goes like:
 
-- All the labeled videos at [Dataset folder](https://github.com/jomas007/biosignals-time-series-dataset/tree/main/Dataset)
+`filtered_sequences_[17:data sequences file number]_[m1:first measure]_[30: maximum association cost for first measure]_[m3:second measure]_[25: maximum association cost for second measure]_[m12:third measure]_[15: maximum association cost for third measure]_[e2:fourth measure]_[20: maximum association cost for fourth measure].CSV`
 
-#### Inference
+### Training
+
+#### Input
+
+- As the training dataset, can be used the previously made `DATASET_SEQUENCES_x.CSV` entire [file](./08%20-%20Neural%20Network/result_sequences/DATASET_SEQUENCES_2.CSV) or its [filtered version](./08%20-%20Neural%20Network/result_sequences/filtered_sequences_17_m1_30_m3_25_m12_15_e2_20.CSV).
+
+#### Output
+
+- The result of the training process is a model, witch will be used to make the inferences in other videos data.
+
+### Inference
+
+Using the model previously created at the training process, we can make the inferences.
+
+#### Input
 
 - Any other video you want to check if that emotions are in there. For this process you need to insert your video into the [Dataset folder](https://github.com/jomas007/biosignals-time-series-dataset/tree/main/Dataset), run all the process for it (Indexer, Feature extraction, Video adjuster, Measure making, automatic labeler) and them insert it's CSV file at the second cell of [this notebook](https://github.com/jomas007/biosignals-time-series-dataset/blob/main/07%20-%20Neural%20Network/01%20-%20Training%20Neural%20Network.ipynb).
+
+#### Output
+
+- Gives the classes inferences for the video inputted.
 
 ## References
 
