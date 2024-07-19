@@ -14,6 +14,20 @@ Open an Anaconda Terminal
 
 Go to the ***[conda packages installation](#conda-packages-installation)*** to proceed installing all the packages.
 
+Download the landmark model
+
+    curl -O http://dlib.net/files/shape_predictor_68_face_landmarks.dat.bz2
+    bzip2 -d shape_predictor_68_face_landmarks.dat.bz2
+
+Copying the landmark model into the folders where it will be needed
+
+    copy shape_predictor_68_face_landmarks.dat "02 - Feature Extraction\"
+    copy shape_predictor_68_face_landmarks.dat "05 - Manual Labeler\"
+
+Removing the landmark from the source folder
+
+    del shape_predictor_68_face_landmarks.dat
+
 ### Running errors on windows
 
 If there are errors while extracting features from YouTube, you'll need to update the youtube_dl and pafy packages. Just follow the instructions below:
@@ -51,7 +65,23 @@ Install Miniconda
     ./Miniconda3-latest-Linux-x86_64.sh
     rm Miniconda3-latest-Linux-x86_64.sh
 
+After installing miniconda **RESTART YOUR TERMINAL**
+
 Go to the ***[conda packages installation](#conda-packages-installation)*** to proceed installing all the packages.
+
+Download the landmark model
+
+    curl -O http://dlib.net/files/shape_predictor_68_face_landmarks.dat.bz2
+    bzip2 -d shape_predictor_68_face_landmarks.dat.bz2
+
+Copying the landmark model into the folders where it will be needed
+
+    cp shape_predictor_68_face_landmarks.dat "02 - Feature Extraction\"
+    cp shape_predictor_68_face_landmarks.dat "05 - Manual Labeler\"
+
+Removing the landmark from the source folder
+
+    rm shape_predictor_68_face_landmarks.dat
 
 ### Running errors on linux
 
@@ -101,21 +131,7 @@ Install pip packages
 
     pip install youtube_dl==2021.12.17 pafy==0.5.5 moviepy==1.0.3 notebook dash tensorflow sckit-learn imbalanced-learn optuna
 
-Download the landmark model
-
-    curl -O http://dlib.net/files/shape_predictor_68_face_landmarks.dat.bz2
-    bzip2 -d shape_predictor_68_face_landmarks.dat.bz2
-
-Copying the landmark model into the folders where it will be needed
-
-    copy shape_predictor_68_face_landmarks.dat "02 - Feature Extraction\"
-    copy shape_predictor_68_face_landmarks.dat "05 - Manual Labeler\"
-
-Removing the landmark from the source folder
-
-    del shape_predictor_68_face_landmarks.dat
-
-## Using Tensorflow for GPU
+### Using Tensorflow for GPU
 
 If you want to use tensorflow on your GPU for training and making inferences at the neural net, just follow the installation guide here bellow. ***Be sure to choose the correct version of the CUDA tool-kit for your drivers versions.***
 
