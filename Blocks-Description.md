@@ -25,7 +25,7 @@ This module allows users to add links to the [NEW_VIDEO_LIST.LST](https://github
 
 ### Local Video Indexer Module
 
-Users can place videos with unique names in the [video source folder](https://github.com/jomas007/biosignals-time-series-dataset/tree/main/Video-Source/in-DD-Local/), and the module will automatically index all the videos.
+Users can place videos with unique names in the [video source folder](https://github.com/jomas007/biosignals-time-series-dataset/tree/main/Video-Source/in_DD-Local), and the module will automatically index all the videos.
 
 #### Input
 
