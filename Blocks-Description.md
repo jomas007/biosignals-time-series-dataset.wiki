@@ -190,18 +190,6 @@ Second we pass the `DATASET_SEQUENCES_x.CSV` through a filter witch will delete 
 
 - The result of the training process is a model, witch will be used to make the inferences in other videos data.
 
-### Inference
-
-Using the model previously created at the training process, we can make the inferences.
-
-#### Input
-
-- Any other video you want to check if that emotions are in there. For this process you need to insert your video into the [Dataset folder](https://github.com/jomas007/biosignals-time-series-dataset/tree/main/Dataset), run all the process for it (Indexer, Feature extraction, Video adjuster, Measure making, automatic labeler) and them insert it's CSV file at the second cell of [this notebook](https://github.com/jomas007/biosignals-time-series-dataset/blob/main/07%20-%20Neural%20Network/01%20-%20Training%20Neural%20Network.ipynb).
-
-#### Output
-
-- Gives the classes inferences for the video inputted.
-
 ## References
 
 [Color k](https://scikit-learn.org/stable/auto_examples/cluster/plot_color_quantization.html)
