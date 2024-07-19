@@ -47,3 +47,7 @@ If you want to use your own videos from locally or online sources follow the fol
 Obs: As the result of this filtering process, a file named like `filtered_sequences_17_m1_30_m3_25_m12_15_e2_20.CSV` will be created in the result sequences folder. This filename description goes like:
 
 `filtered_sequences_[17:data sequences file number]_[m1:first measure]_[30: maximum association cost for first measure]_[m3:second measure]_[25: maximum association cost for second measure]_[m12:third measure]_[15: maximum association cost for third measure]_[e2:fourth measure]_[20: maximum association cost for fourth measure].CSV`
+
+#### Training your model
+
+- For training your model go to the training notebook and just run all the cells in it. The result is going to be a model saved at the folder of the notebook.
