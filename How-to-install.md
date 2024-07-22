@@ -76,8 +76,8 @@ Download the landmark model
 
 Copying the landmark model into the folders where it will be needed
 
-    cp shape_predictor_68_face_landmarks.dat "02 - Feature Extraction\"
-    cp shape_predictor_68_face_landmarks.dat "05 - Manual Labeler\"
+    cp shape_predictor_68_face_landmarks.dat ./02\ -\ Feature\ Extraction/
+    cp shape_predictor_68_face_landmarks.dat ./05\ -\ Manual\ Labeler/
 
 Removing the landmark from the source folder
 
