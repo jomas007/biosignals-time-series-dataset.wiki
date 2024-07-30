@@ -6,11 +6,17 @@ You can check the summary of the videos used at this project at [this notebook](
 
 At the bellow image it's possible to check the macro view of the whole data generating process. At the left you have the dataset folder, witch is responsible to store all the results files from the process, and at the right you have the source codes witch are responsible to process each part of the data generation. Let's go step by step for a better understanding:
 
-1. The M1.1 and M1.2 modules receives the S0 (source video from local file and a list of links from youtube videos located at the video source folder at in_DD-Local and in_REF-Gold respectively) and saves the basic information at the F0 (VD_INFO.CSV) file. [More detailed explanation here](#indexer)
+1. The **M1.1** and **M1.2** modules receives the **S0** (source video from local file and a list of links from youtube videos located at the video source folder at in_DD-Local and in_REF-Gold respectively) and saves the [basic information](#basic-information-will-be-saved-into-the-vd_infocsv-file) at the **F0** (VD_INFO.CSV) file. [More detailed explanation here](#indexer).
 
-2. After that, the M2 module receives both the S0 (same one from the previous step) and the F0, witch is the file with the videos information. This module is responsible for extracting the landmarks from each frame of the video, resulting at the F1 (VD_FEATURES_L1.CSV) file. [More detailed explanation here](#feature-extractor)
+2. After that, the **M2** module receives both the **S0** (same one from the previous step) and the **F0**, witch is the file with the videos information. This module is responsible for extracting the landmarks from each frame of the video, resulting at the **F1** (VD_FEATURES_L1.CSV) file. [More detailed explanation here](#feature-extractor).
 
-3. Now it's time for the [video adjusting](#video-adjuster-module), here we have the M3.1 module witch receives the F1 file and interpolate it's discontinuities, resulting at the F2 (VD_FEATURES_L2.CSV) file. [More detailed explanation here](#discontinuities-interpolation)
+3. Now it's time for the [video adjusting](#video-adjuster-module), here we have the **M3.1** module witch receives the **F1** file and interpolate it's discontinuities, resulting at the **F2** (VD_FEATURES_L2.CSV) file. [More detailed explanation here](#discontinuities-interpolation).
+
+4. Continuing with the [video adjusting](#video-adjuster-module) step, now we proceed for the **M3.2** module, it will receive the **F2** file (video with it's discontinuities interpolated) and apply the spacial normalization at the video, normalizing the **Z axis** and **roll rotation**, resulting at the **F3** (VD_FEATURES_L3.CSV) file. [More detailed explanation here](#spacial-normalization).
+
+5. With the video adjusting step concluded, it's time for the measure making step, **M4**. This module receives the **F3** file and performs the measures in it, resulting at the **F4** (VD_MEASURES_L0.CSV) file. [More detailed explanation here](#measure-maker).
+
+6. Finally it's time for the automatic labeling process, **M6**. This module will receive both the F4 and F5 (check who is the F5 file [here](#manual-labeler-flow-b) at the manual labeling process)
 
 <div align="center">
   <img src="https://github.com/jomas007/biosignals-time-series-dataset/blob/main/images/blocks_description_imgs/blocks_resume.png" alt="blocks_resume.png" width="900"/>
@@ -153,6 +159,11 @@ If you want to check how the measure making process works, just go at [this note
 
 Performs [indexation](#indexer), [extraction](#feature-extractor), and [measurements](#measure-maker) on [reference videos](https://github.com/jomas007/biosignals-time-series-dataset/tree/main/Video-Source/in_REF-Gold/) (seed) containing intervals of previously cataloged expression events. There are two sources of origin for these videos, one is from known repositories in the community like ([color-k](https://scikit-learn.org/stable/auto_examples/cluster/plot_color_quantization.html), etc), the other is from visual and temporal observation with respective tagging of events in videos from the own database of this research.
 
+<div align="center">
+  <img src="https://github.com/jomas007/biosignals-time-series-dataset/blob/main/images/blocks_description_imgs/manual_blocks_resume" alt="measure_maker.png" width="900"/>
+  <p>Figure 6: Manual labeling blocks resume</p>
+</div>
+
 #### Input
 
 - Seeds, called [reference videos](https://github.com/jomas007/biosignals-time-series-dataset/tree/main/Video-Source/in_REF-Gold/), only with the expression (**smile**, for example).
@@ -167,7 +178,7 @@ From the previously cataloged [reference patterns](https://github.com/jomas007/b
 
 <div align="center">
   <img src="https://github.com/jomas007/biosignals-time-series-dataset/blob/main/images/blocks_description_imgs/Automatic_labeler_img.png" alt="automatic_labeler.png" width="700"/>
-  <p>Figure 6: Labeling process, 1 representing the seeds, 2 representing the measurement time series and 3 representing the labeled series.</p>
+  <p>Figure 7: Labeling process, 1 representing the seeds, 2 representing the measurement time series and 3 representing the labeled series.</p>
 </div>
 
 ### Inputs
