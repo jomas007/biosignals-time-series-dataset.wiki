@@ -78,7 +78,7 @@ If you want to check how the indexer works, just go at [this notebook](https://g
 The Feature Extractor Module extracts primary and raw landmarks for each frame of videos indexed on YouTube and Local folders.
 
 <div align="center">
-  <img src="https://github.com/jomas007/biosignals-time-series-dataset/blob/main/images/blocks_description_imgs/Feature_extractor_img.png" alt="feat_extractor.png" width="770"/>
+  <img src="https://github.com/jomas007/biosignals-time-series-dataset/blob/main/images/blocks_description_imgs/feature_extractor_img.png" alt="feat_extractor.png" width="770"/>
   <p>Figure 3: Example of feature extraction</p>
 </div>
 
@@ -101,7 +101,7 @@ The Video Adjuster Module analyzes temporal discontinuities between frames, char
 ### Discontinuities interpolation
 
 <div align="center">
-  <img src="https://github.com/jomas007/biosignals-time-series-dataset/blob/main/images/blocks_description_imgs/Discontinuity_interpolation.png" alt="Discontinuity_interpolation" width="900"/>
+  <img src="https://github.com/jomas007/biosignals-time-series-dataset/blob/main/images/blocks_description_imgs/discontinuity_interpolation.png" alt="Discontinuity_interpolation" width="900"/>
   <p>Figure 4: Example of video frames interpolation</p>
 </div>
 
@@ -116,7 +116,7 @@ The Video Adjuster Module analyzes temporal discontinuities between frames, char
 ### Spacial normalization
 
 <div align="center">
-  <img src="https://github.com/jomas007/biosignals-time-series-dataset/blob/main/images/blocks_description_imgs/Spacial_normalization.png" alt="Spacial_normalization.png" width="900"/>
+  <img src="https://github.com/jomas007/biosignals-time-series-dataset/blob/main/images/blocks_description_imgs/spacial_normalization.png" alt="Spacial_normalization.png" width="900"/>
   <p>Figure 5: Example of video frames spacial normalization</p>
 </div>
 
@@ -137,7 +137,7 @@ If you want to check how the video adjuster process works, just go at [this note
 The Measure Maker Module standardizes measurements based on [FACS](https://www.paulekman.com/facial-action-coding-system/) fundamentals and extracts [22 measures](https://github.com/jomas007/biosignals-time-series-dataset/blob/main/images/blocks_description_imgs/table4.jpg) transformed into time series.
 
 <div align="center">
-  <img src="https://github.com/jomas007/biosignals-time-series-dataset/blob/main/images/blocks_description_imgs/Measure_maker_img.png" alt="measure_maker.png" width="900"/>
+  <img src="https://github.com/jomas007/biosignals-time-series-dataset/blob/main/images/blocks_description_imgs/measure_maker_img.png" alt="measure_maker.png" width="900"/>
   <p>Figure : Example of measures making</p>
 </div>
 
@@ -194,7 +194,7 @@ Bellow is a brief example of how the **M5.5** step works, the number **1** repre
 From the previously cataloged [reference patterns](https://github.com/jomas007/biosignals-time-series-dataset/blob/main/Dataset/REF-Gold-Label/VD_R_0000000020/VD_LABELED_L0.CSV) and transformed into time series (seeds), performs an automatic search for similar ones in the raw data mass created in [Flow A](#indexer) and performs labeling, creating the [labeled files](https://github.com/jomas007/biosignals-time-series-dataset/blob/main/Dataset/DD-Local/VD_D_0000000001/VD_LABELED_L0.CSV) of the proposed dataset in this research for future training. *This matching process is done using the euclidean distance and the stumpy matching algorithm.*
 
 <div align="center">
-  <img src="https://github.com/jomas007/biosignals-time-series-dataset/blob/main/images/blocks_description_imgs/Automatic_labeler_img.png" alt="automatic_labeler.png" width="700"/>
+  <img src="https://github.com/jomas007/biosignals-time-series-dataset/blob/main/images/blocks_description_imgs/automatic_labeler_img.png" alt="automatic_labeler.png" width="700"/>
   <p>Figure 8: Labeling process, 1 representing the seeds, 2 representing the measurement time series and 3 representing the labeled series.</p>
 </div>
 
