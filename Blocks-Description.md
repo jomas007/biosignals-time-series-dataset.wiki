@@ -102,7 +102,7 @@ After pursuing the interpolations, this module also performs the spacial normali
 
 For the **Z axis** normalization, it was used a default size for a chosen measure. The measure is the distance between the point **1** and point **17** at the figure 3 bellow, the default distance chosen was **100** (this distance is calculated with the euclidean distance using the **x** and **y** coordinates of those points). As the face go backwards the new distance between the 1 and 17 points will decrease, and a scale factor will be increased so it's possible to maintain the distance fo **100**, this scale factor multiplies every other points on the face so it can normalize the whole face using only the default distance between the **1** and **17** points of the face.
 
-Now for the **roll rotation** normalization it's necessary to calculate the rotation angle of the head 
+Now for the **roll rotation** (illustrated on figure 4) normalization it's necessary to calculate the rotation angle of the head, for this task was used the distance of the center of the eyes, when the eyes are horizontally aligned they form a angle equals to 0, but when you start to rotate the head at the roll rotation, the line connecting the center of the eyes start to form a certain angle with the line between the center of the eyes when the head was at starting position. This angle will be used to multiply all the landmarks points of the face so it can go for it's default position.
 
 <div align="center">
   <img src="https://github.com/jomas007/biosignals-time-series-dataset/blob/main/images/blocks_description_imgs/face_landmarks.png" alt="face_landmarks.png" width="450"/>
