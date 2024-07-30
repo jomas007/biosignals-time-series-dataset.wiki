@@ -16,7 +16,7 @@ At the bellow image it's possible to check the macro view of the whole data gene
 
 5. With the video adjusting step concluded, it's time for the measure making step, **M4**. This module receives the **F3** file and performs the measures in it, resulting at the **F4** (VD_MEASURES_L0.CSV) file. [More detailed explanation here](#measure-maker).
 
-6. Finally it's time for the automatic labeling process, **M6**. This module will receive both the F4 and F5 (check who is the F5 file [here](#manual-labeler-flow-b) at the manual labeling process)
+6. Finally it's time for the automatic labeling process, **M6**. This module will receive both the F4 and F5 (check who is the F5 file [here](#manual-labeler-flow-b) at the manual labeling process) files and perform the search of the F5 file at all the F4 files of all the videos, resulting on a F6 (VD_LABELED_L0.CSV) file for each video. [More detailed explanation here](#automatic-labeler).
 
 <div align="center">
   <img src="https://github.com/jomas007/biosignals-time-series-dataset/blob/main/images/blocks_description_imgs/blocks_resume.png" alt="blocks_resume.png" width="900"/>
