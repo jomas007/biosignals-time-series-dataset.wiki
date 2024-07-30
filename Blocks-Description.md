@@ -6,7 +6,11 @@ You can check the summary of the videos used at this project at [this notebook](
 
 At the bellow image it's possible to check the macro view of the whole data generating process. At the left you have the dataset folder, witch is responsible to store all the results files from the process, and at the right you have the source codes witch are responsible to process each part of the data generation. Let's go step by step for a better understanding:
 
-1. The M1.1 module receives the source video that can be from local file or a youtube link located at the video source folder and saves the basic information at the F0 (VD_INFO.CSV) file
+1. The M1.1 and M1.2 modules receives the S0 (source video from local file and a list of links from youtube videos located at the video source folder at in_DD-Local and in_REF-Gold respectively) and saves the basic information at the F0 (VD_INFO.CSV) file. [More detailed explanation here](#indexer)
+
+2. After that, the M2 module receives both the S0 (same one from the previous step) and the F0, witch is the file with the videos information. This module is responsible for extracting the landmarks from each frame of the video, resulting at the F1 (VD_FEATURES_L1.CSV) file. [More detailed explanation here](#feature-extractor)
+
+3. Now it's time for the [video adjusting](#video-adjuster-module), here we have the M3.1 module witch receives the F1 file and interpolate it's discontinuities, resulting at the F2 (VD_FEATURES_L2.CSV) file. [More detailed explanation here](#discontinuities-interpolation)
 
 <div align="center">
   <img src="https://github.com/jomas007/biosignals-time-series-dataset/blob/main/images/blocks_description_imgs/blocks_resume.png" alt="blocks_resume.png" width="900"/>
