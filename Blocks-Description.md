@@ -138,7 +138,7 @@ The Measure Maker Module standardizes measurements based on [FACS](https://www.p
 
 <div align="center">
   <img src="https://github.com/jomas007/biosignals-time-series-dataset/blob/main/images/blocks_description_imgs/measure_maker_img.png" alt="measure_maker.png" width="900"/>
-  <p>Figure : Example of measures making</p>
+  <p>Figure 6: Example of measures making</p>
 </div>
 
 ### Inputs
@@ -170,14 +170,14 @@ For the manual labeler we have a little bit different process, it will be respon
 5. Finally we have the **M5.5** module, this is the most important one and is where the labeling itself happens. This module will receive the **MF3** file with the measures done and will result at the **MF4** file with will be a file labeled with a emotion, happy, sad or surprise, for example.
 
 <div align="center">
-  <img src="https://github.com/jomas007/biosignals-time-series-dataset/blob/main/images/blocks_description_imgs/manual_blocks_resume.png" alt="measure_maker.png" width="900"/>
+  <img src="https://github.com/jomas007/biosignals-time-series-dataset/blob/main/images/blocks_description_imgs/manual_blocks_resume.png" alt="manual_blocks_resume.png" width="900"/>
   <p>Figure 7: Manual labeling blocks resume</p>
 </div>
 
 Bellow is a brief example of how the **M5.5** step works, the number **1** represents the frames of the video that will be labeled, the number **2** is the time series correspondent to that frames (**MF3** on figure 7) and number **3** is that time series marked with a certain emotion (**MF4** at the figure 7), this case is **anger**. This is a manual process where you choose the initial and final frame to be labeled and the emotion you want to label that interval. This labeled interval will be further used to search this time series pattern at all the videos time series at the dataset folder, when the automatic pattern search finds a similar pattern, it will label that interval of frames with the emotion manually labeled at the seed file.
 
 <div align="center">
-  <img src="https://github.com/jomas007/biosignals-time-series-dataset/blob/main/images/blocks_description_imgs/manual_labeler_img.png" alt="measure_maker.png" width="900"/>
+  <img src="https://github.com/jomas007/biosignals-time-series-dataset/blob/main/images/blocks_description_imgs/manual_labeler_img.png" alt="manual_labeler_img.png" width="900"/>
   <p>Figure 8: Manual labeling M5.5 step example</p>
 </div>
 
