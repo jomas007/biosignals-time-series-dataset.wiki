@@ -4,6 +4,10 @@ You can check the summary of the videos used at this project at [this notebook](
 
 ## Blocks resume
 
+At the bellow image it's possible to check the macro view of the whole data generating process. At the left you have the dataset folder, witch is responsible to store all the results files from the process, and at the right you have the source codes witch are responsible to process each part of the data generation. Let's go step by step for a better understanding:
+
+1. The M1.1 module receives the source video that can be from local file or a youtube link located at the video source folder and saves the basic information at the F0 (VD_INFO.CSV) file
+
 <div align="center">
   <img src="https://github.com/jomas007/biosignals-time-series-dataset/blob/main/images/blocks_description_imgs/blocks_resume.png" alt="blocks_resume.png" width="900"/>
   <p>Figure 1: Blocks resume at a macro view</p>
