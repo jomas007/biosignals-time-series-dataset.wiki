@@ -174,6 +174,11 @@ For the manual labeler we have a little bit different process, it will be respon
   <p>Figure 7: Manual labeling blocks resume</p>
 </div>
 
+<div align="center">
+  <img src="https://github.com/jomas007/biosignals-time-series-dataset/blob/main/images/blocks_description_imgs/manual_labeler_img.png" alt="measure_maker.png" width="900"/>
+  <p>Figure 8: Manual labeling MF4 step example</p>
+</div>
+
 #### Input
 
 - Seeds **S0**, called [reference videos](https://github.com/jomas007/biosignals-time-series-dataset/tree/main/Video-Source/in_REF-Gold/), only with the expression (**smile**, for example).
