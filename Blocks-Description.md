@@ -160,7 +160,7 @@ If you want to check how the measure making process works, just go at [this note
 Performs [indexation](#indexer), [extraction](#feature-extractor), and [measurements](#measure-maker) on [reference videos](https://github.com/jomas007/biosignals-time-series-dataset/tree/main/Video-Source/in_REF-Gold/) (seed) containing intervals of previously cataloged expression events. There are two sources of origin for these videos, one is from known repositories in the community like ([color-k](https://scikit-learn.org/stable/auto_examples/cluster/plot_color_quantization.html), etc), the other is from visual and temporal observation with respective tagging of events in videos from the own database of this research.
 
 <div align="center">
-  <img src="https://github.com/jomas007/biosignals-time-series-dataset/blob/main/images/blocks_description_imgs/manual_blocks_resume" alt="measure_maker.png" width="900"/>
+  <img src="https://github.com/jomas007/biosignals-time-series-dataset/blob/main/images/blocks_description_imgs/manual_blocks_resume.png" alt="measure_maker.png" width="900"/>
   <p>Figure 6: Manual labeling blocks resume</p>
 </div>
 
