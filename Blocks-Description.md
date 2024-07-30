@@ -16,7 +16,7 @@ At the bellow image it's possible to check the macro view of the whole data gene
 
 5. With the video adjusting step concluded, it's time for the measure making step, **M4**. This module receives the **F3** file and performs the measures in it, resulting at the **F4** (VD_MEASURES_L0.CSV) file. [More detailed explanation here](#measure-maker).
 
-6. Finally it's time for the automatic labeling process, **M6**. This module will receive both the F4 and F5 (check who is the F5 file [here](#manual-labeler-flow-b) at the manual labeling process) files and perform the search of the F5 file at all the F4 files of all the videos, resulting on a F6 (VD_LABELED_L0.CSV) file for each video. [More detailed explanation here](#automatic-labeler).
+6. Finally it's time for the automatic labeling process, **M6**. This module will receive both the **F4** and **F5** (check who is the **F5** file [here](#manual-labeler-flow-b) at the manual labeling process) files and perform the search for the **F5** file at all the **F4** files of all the videos, resulting on a **F6** (VD_LABELED_L0.CSV) file for each video. [More detailed explanation here](#automatic-labeler).
 
 <div align="center">
   <img src="https://github.com/jomas007/biosignals-time-series-dataset/blob/main/images/blocks_description_imgs/blocks_resume.png" alt="blocks_resume.png" width="900"/>
@@ -29,7 +29,7 @@ The Indexer Module performs the indexing of videos from two sources, YouTube and
 
 <div align="center">
   <img src="https://github.com/jomas007/biosignals-time-series-dataset/blob/main/images/blocks_description_imgs/Indexer_img.png" alt="indexer.png" width="770"/>
-  <p>Figure 1: Example of video indexing</p>
+  <p>Figure 2: Example of video indexing</p>
 </div>
 
 ### Online Video Indexer Module
@@ -79,7 +79,7 @@ The Feature Extractor Module extracts primary and raw landmarks for each frame o
 
 <div align="center">
   <img src="https://github.com/jomas007/biosignals-time-series-dataset/blob/main/images/blocks_description_imgs/Feature_extractor_img.png" alt="feat_extractor.png" width="770"/>
-  <p>Figure 2: Example of feature extraction</p>
+  <p>Figure 3: Example of feature extraction</p>
 </div>
 
 ### Input
@@ -102,7 +102,7 @@ The Video Adjuster Module analyzes temporal discontinuities between frames, char
 
 <div align="center">
   <img src="https://github.com/jomas007/biosignals-time-series-dataset/blob/main/images/blocks_description_imgs/Discontinuity_interpolation.png" alt="Discontinuity_interpolation" width="900"/>
-  <p>Figure 3: Example of video frames interpolation</p>
+  <p>Figure 4: Example of video frames interpolation</p>
 </div>
 
 ### Input
@@ -117,7 +117,7 @@ The Video Adjuster Module analyzes temporal discontinuities between frames, char
 
 <div align="center">
   <img src="https://github.com/jomas007/biosignals-time-series-dataset/blob/main/images/blocks_description_imgs/Spacial_normalization.png" alt="Spacial_normalization.png" width="900"/>
-  <p>Figure 4: Example of video frames spacial normalization</p>
+  <p>Figure 5: Example of video frames spacial normalization</p>
 </div>
 
 ### Input
@@ -138,7 +138,7 @@ The Measure Maker Module standardizes measurements based on [FACS](https://www.p
 
 <div align="center">
   <img src="https://github.com/jomas007/biosignals-time-series-dataset/blob/main/images/blocks_description_imgs/Measure_maker_img.png" alt="measure_maker.png" width="900"/>
-  <p>Figure 5: Example of measures making</p>
+  <p>Figure : Example of measures making</p>
 </div>
 
 ### Inputs
@@ -161,7 +161,7 @@ Performs [indexation](#indexer), [extraction](#feature-extractor), and [measurem
 
 <div align="center">
   <img src="https://github.com/jomas007/biosignals-time-series-dataset/blob/main/images/blocks_description_imgs/manual_blocks_resume.png" alt="measure_maker.png" width="900"/>
-  <p>Figure 6: Manual labeling blocks resume</p>
+  <p>Figure 7: Manual labeling blocks resume</p>
 </div>
 
 #### Input
@@ -174,11 +174,11 @@ Performs [indexation](#indexer), [extraction](#feature-extractor), and [measurem
 
 ## Automatic Labeler
 
-From the previously cataloged [reference patterns](https://github.com/jomas007/biosignals-time-series-dataset/blob/main/Dataset/REF-Gold-Label/VD_R_0000000020/VD_LABELED_L0.CSV) and transformed into time series (seeds), performs an automatic search for similar ones in the raw data mass created in [Flow A](#indexer) and performs labeling, creating the [labeled files](https://github.com/jomas007/biosignals-time-series-dataset/blob/main/Dataset/DD-Local/VD_D_0000000001/VD_LABELED_L0.CSV) of the proposed dataset in this research for future training. *This matching process is done using the euclidian distance and the stumpy matching algorithm.*
+From the previously cataloged [reference patterns](https://github.com/jomas007/biosignals-time-series-dataset/blob/main/Dataset/REF-Gold-Label/VD_R_0000000020/VD_LABELED_L0.CSV) and transformed into time series (seeds), performs an automatic search for similar ones in the raw data mass created in [Flow A](#indexer) and performs labeling, creating the [labeled files](https://github.com/jomas007/biosignals-time-series-dataset/blob/main/Dataset/DD-Local/VD_D_0000000001/VD_LABELED_L0.CSV) of the proposed dataset in this research for future training. *This matching process is done using the euclidean distance and the stumpy matching algorithm.*
 
 <div align="center">
   <img src="https://github.com/jomas007/biosignals-time-series-dataset/blob/main/images/blocks_description_imgs/Automatic_labeler_img.png" alt="automatic_labeler.png" width="700"/>
-  <p>Figure 7: Labeling process, 1 representing the seeds, 2 representing the measurement time series and 3 representing the labeled series.</p>
+  <p>Figure 8: Labeling process, 1 representing the seeds, 2 representing the measurement time series and 3 representing the labeled series.</p>
 </div>
 
 ### Inputs
