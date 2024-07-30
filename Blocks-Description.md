@@ -159,7 +159,7 @@ If you want to check how the measure making process works, just go at [this note
 
 For the manual labeler we have a little bit different process, it will be responsible for the manual labeling step for each video seed we will have, these video seed will be useful for searching them into the original videos. With the seed videos been labeled, for example, with the happy emotion, the [automatic pattern search](#automatic-labeler) will search for this video pattern at every video in the dataset, when finding this pattern the automatic pattern search will label that frames with the emotion the seed video was initially labeled. This module counts with some steps:
 
-1. It first performs [indexation](#indexer) at the M5.1 module, this process receives the source video **S0** and get the [basic information](#basic-information-will-be-saved-into-the-vd_infocsv-file) of every video inside the REF-Gold-Label file, resulting at a **MF0** (VD_INFO.CSV) file for each seed video.
+1. It first performs [indexation](#indexer) at the **M5.1** module, this process receives the source video **S0** and get the [basic information](#basic-information-will-be-saved-into-the-vd_infocsv-file) of every video inside the REF-Gold-Label file, resulting at a **MF0** (VD_INFO.CSV) file for each seed video.
 
 2. Now the **M5.2** module receives the **S0** and **MF0** file and performs the [extraction](#feature-extractor) of the features from it, resulting at the **MF1** file with the features extracted.
 
@@ -176,11 +176,11 @@ For the manual labeler we have a little bit different process, it will be respon
 
 #### Input
 
-- Seeds, called [reference videos](https://github.com/jomas007/biosignals-time-series-dataset/tree/main/Video-Source/in_REF-Gold/), only with the expression (**smile**, for example).
+- Seeds **S0**, called [reference videos](https://github.com/jomas007/biosignals-time-series-dataset/tree/main/Video-Source/in_REF-Gold/), only with the expression (**smile**, for example).
 
 #### Output
 
-- Multivariate time series corresponding to the [video labeled](https://github.com/jomas007/biosignals-time-series-dataset/blob/main/Dataset/DD-Local/VD_D_0000000001/VD_LABELED_L0.CSV).
+- **MF4** file, a multivariate time series corresponding to the [video labeled](https://github.com/jomas007/biosignals-time-series-dataset/blob/main/Dataset/DD-Local/VD_D_0000000001/VD_LABELED_L0.CSV).
 
 ## Automatic Labeler
 
