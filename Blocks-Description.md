@@ -60,7 +60,7 @@ Users can place videos with unique names in the [video source folder](https://gi
 
 - video_id: Video ID
 - origin_vid: Video origin, either local (D) or youtube (y)
-- process_status: Processing stage (I) (L)
+- process_status: Processing stage (I for indexed) (L for labeled)
 - link_video: Video link or name (if locally downloaded)
 - height_vid: Video height in pixels
 - width_vid: Video width in pixels
