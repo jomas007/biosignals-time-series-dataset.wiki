@@ -16,7 +16,7 @@ At the bellow image it's possible to check the macro view of the whole data gene
 
 5. With the video adjusting step concluded, it's time for the measure making step, **M4**. This module receives the **F3** file and performs the measures in it, resulting at the **F4** (VD_MEASURES_L0.CSV) file. [More detailed explanation here](#measure-maker).
 
-6. Finally it's time for the automatic labeling process, **M6**. This module will receive both the **F4** and **F5** (check who is the **F5** file [here](#manual-labeler-flow-b) at the manual labeling process) files and perform the search for the **F5** file at all the **F4** files of all the videos, resulting on a **F6** (VD_LABELED_L0.CSV) file for each video. [More detailed explanation here](#automatic-labeler).
+6. Finally it's time for the automatic labeling process, **M6**. This module will receive both the **F4** and **MF4** (check who is the **MF4** file [here](#manual-labeler-flow-b) at the manual labeling process) files and perform the search for the **MF4** file at all the **F4** files of all the videos, resulting on a **F6** (VD_LABELED_L0.CSV) file for each video. [More detailed explanation here](#automatic-labeler).
 
 <div align="center">
   <img src="https://github.com/jomas007/biosignals-time-series-dataset/blob/main/images/blocks_description_imgs/blocks_resume.png" alt="blocks_resume.png" width="900"/>
@@ -157,7 +157,17 @@ If you want to check how the measure making process works, just go at [this note
 
 ### Manual Labeler (Flow B)
 
-Performs [indexation](#indexer), [extraction](#feature-extractor), and [measurements](#measure-maker) on [reference videos](https://github.com/jomas007/biosignals-time-series-dataset/tree/main/Video-Source/in_REF-Gold/) (seed) containing intervals of previously cataloged expression events. There are two sources of origin for these videos, one is from known repositories in the community like ([color-k](https://scikit-learn.org/stable/auto_examples/cluster/plot_color_quantization.html), etc), the other is from visual and temporal observation with respective tagging of events in videos from the own database of this research.
+For the manual labeler we have a little bit different process, it will be responsible for the manual labeling step for each video seed we will have, these video seed will be useful for searching them into the original videos. With the seed videos been labeled, for example, with the happy emotion, the [automatic pattern search](#automatic-labeler) will search for this video pattern at every video in the dataset, when finding this pattern the automatic pattern search will label that frames with the emotion the seed video was initially labeled. This module counts with some steps:
+
+1. It first performs [indexation](#indexer) at the M5.1 module, this process receives the source video **S0** and get the [basic information](#basic-information-will-be-saved-into-the-vd_infocsv-file) of every video inside the REF-Gold-Label file, resulting at a **MF0** (VD_INFO.CSV) file for each seed video.
+
+2. Now the **M5.2** module receives the **S0** and **MF0** file and performs the [extraction](#feature-extractor) of the features from it, resulting at the **MF1** file with the features extracted.
+
+3. The **M5.3** module performs the [spacial normalization](#spacial-normalization) of the previously extracted features, it will normalize both the **Z axis** and the **roll rotation** resulting at the **MF2** (VD_FEATURES_L2.CSV) file.
+
+4. For the **M5.4** module we have the [measure making](#measure-maker) process, witch will receive the **MF2** file and give as result the **MF3** file with the measures done.
+
+5. Finally we have the **M5.5** module, this is the most important one and is where the labeling itself happens. This module will receive the **MF3** file with the measures done and will result at the **MF4** file with will be a file labeled with a emotion, happy, sad or surprise, for example.
 
 <div align="center">
   <img src="https://github.com/jomas007/biosignals-time-series-dataset/blob/main/images/blocks_description_imgs/manual_blocks_resume.png" alt="measure_maker.png" width="900"/>
