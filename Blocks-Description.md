@@ -2,6 +2,13 @@
 
 You can check the summary of the videos used at this project at [this notebook](https://github.com/jomas007/biosignals-time-series-dataset/blob/main/00%20-%20Visualizers/00%20-%20Summarize%20Dataset%20Statistics.ipynb)
 
+## Blocks resume
+
+<div align="center">
+  <img src="https://github.com/jomas007/biosignals-time-series-dataset/blob/main/images/blocks_description_imgs/blocks_resume.png" alt="blocks_resume.png" width="770"/>
+  <p>Figure 1: Blocks resume at a macro view</p>
+</div>
+
 ## Indexer
 
 The Indexer Module performs the indexing of videos from two sources, YouTube and Local, while also extracting the [initial characteristics](#basic-information-will-be-saved-into-the-vd_infocsv-file) of the videos. This block is divided in two modules, YouTube Video Indexer and Local Indexer.
