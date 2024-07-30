@@ -105,12 +105,12 @@ For the **Z axis** normalization, it was used a default size for a chosen measur
 Now for the **roll rotation** normalization it's necessary to calculate the rotation angle of the head 
 
 <div align="center">
-  <img src="https://github.com/jomas007/biosignals-time-series-dataset/blob/main/images/blocks_description_imgs/face_landmarks.png" alt="face_landmarks.png" width="900"/>
+  <img src="https://github.com/jomas007/biosignals-time-series-dataset/blob/main/images/blocks_description_imgs/face_landmarks.png" alt="face_landmarks.png" width="450"/>
   <p>Figure 3: Image of the face landmarks points</p>
 </div>
 
 <div align="center">
-  <img src="https://github.com/jomas007/biosignals-time-series-dataset/blob/main/images/blocks_description_imgs/roll_rotation_illustration.png" alt="roll_rotation.png" width="900"/>
+  <img src="https://github.com/jomas007/biosignals-time-series-dataset/blob/main/images/blocks_description_imgs/roll_rotation_illustration.png" alt="roll_rotation.png" width="300"/>
   <p>Figure 4: Roll rotation illustration</p>
 </div>
 
