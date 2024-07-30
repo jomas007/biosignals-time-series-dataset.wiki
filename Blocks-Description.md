@@ -5,7 +5,7 @@ You can check the summary of the videos used at this project at [this notebook](
 ## Blocks resume
 
 <div align="center">
-  <img src="https://github.com/jomas007/biosignals-time-series-dataset/blob/main/images/blocks_description_imgs/blocks_resume.png" alt="blocks_resume.png" width="770"/>
+  <img src="https://github.com/jomas007/biosignals-time-series-dataset/blob/main/images/blocks_description_imgs/blocks_resume.png" alt="blocks_resume.png" width="900"/>
   <p>Figure 1: Blocks resume at a macro view</p>
 </div>
 
