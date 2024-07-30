@@ -96,12 +96,28 @@ If you want to check how the feature extractor process works, just go at [this n
 
 ## Video Adjuster Module
 
-The Video Adjuster Module analyzes temporal discontinuities between frames, characterizes them, and performs interpolations to correct them. The limit of frames that will be interpolated is by default 5, but it can be changed on the [source code](https://github.com/jomas007/biosignals-time-series-dataset/blob/main/03%20-%20Video%20Adjuster/301%20-%20Discontinuity%20Interpolation.ipynb). If the discontinuity if above the frame limit, then the series are considered different, and they will be separated. After pursuing the interpolations, this module also performs the spacial normalization at the Z axis and roll rotation.
+The Video Adjuster Module analyzes temporal discontinuities between frames, characterizes them, and performs interpolations to correct them. The limit of frames that will be interpolated is by default 5, but it can be changed on the [source code](https://github.com/jomas007/biosignals-time-series-dataset/blob/main/03%20-%20Video%20Adjuster/301%20-%20Discontinuity%20Interpolation.ipynb). If the discontinuity if above the frame limit, then the series are considered different, and they will be separated.
+
+After pursuing the interpolations, this module also performs the spacial normalization at the **Z axis** and **roll rotation**.
+
+For the **Z axis** normalization, it was used a default size for a chosen measure. The measure is the distance between the point **1** and point **17** at the figure 3 bellow, the default distance chosen was **100** (this distance is calculated with the euclidean distance using the **x** and **y** coordinates of those points). As the face go backwards the new distance between the 1 and 17 points will decrease, and a scale factor will be increased so it's possible to maintain the distance fo **100**, this scale factor multiplies every other points on the face so it can normalize the whole face using only the default distance between the **1** and **17** points of the face.
+
+Now for the **roll rotation** normalization it's necessary to calculate the rotation angle of the head 
+
+<div align="center">
+  <img src="https://github.com/jomas007/biosignals-time-series-dataset/blob/main/images/blocks_description_imgs/face_landmarks.png" alt="face_landmarks.png" width="900"/>
+  <p>Figure 3: Image of the face landmarks points</p>
+</div>
+
+<div align="center">
+  <img src="https://github.com/jomas007/biosignals-time-series-dataset/blob/main/images/blocks_description_imgs/roll_rotation_illustration.png" alt="roll_rotation.png" width="900"/>
+  <p>Figure 4: Roll rotation illustration</p>
+</div>
 
 ### Discontinuities interpolation
 
 <div align="center">
-  <img src="https://github.com/jomas007/biosignals-time-series-dataset/blob/main/images/blocks_description_imgs/discontinuity_interpolation.png" alt="Discontinuity_interpolation" width="900"/>
+  <img src="https://github.com/jomas007/biosignals-time-series-dataset/blob/main/images/blocks_description_imgs/discontinuity_interpolation.png" alt="discontinuity_interpolation.png" width="900"/>
   <p>Figure 4: Example of video frames interpolation</p>
 </div>
 
