@@ -100,20 +100,6 @@ The Video Adjuster Module analyzes temporal discontinuities between frames, char
 
 After pursuing the interpolations, this module also performs the spacial normalization at the **Z axis** and **roll rotation**.
 
-For the **Z axis** normalization, it was used a default size for a chosen measure. The measure is the distance between the point **1** and point **17** at the figure 3 bellow, the default distance chosen was **100** (this distance is calculated with the euclidean distance using the **x** and **y** coordinates of those points). As the face go backwards the new distance between the 1 and 17 points will decrease, and a scale factor will be increased so it's possible to maintain the distance fo **100**, this scale factor multiplies every other points on the face so it can normalize the whole face using only the default distance between the **1** and **17** points of the face.
-
-Now for the **roll rotation** (illustrated on figure 4) normalization it's necessary to calculate the rotation angle of the head, for this task was used the distance of the center of the eyes, when the eyes are horizontally aligned they form a angle equals to 0, but when you start to rotate the head at the roll rotation, the line connecting the center of the eyes start to form a certain angle with the line between the center of the eyes when the head was at starting position. This angle will be used to multiply all the landmarks points of the face so it can go for it's default position.
-
-<div align="center">
-  <img src="https://github.com/jomas007/biosignals-time-series-dataset/blob/main/images/blocks_description_imgs/face_landmarks.png" alt="face_landmarks.png" width="450"/>
-  <p>Figure 3: Image of the face landmarks points</p>
-</div>
-
-<div align="center">
-  <img src="https://github.com/jomas007/biosignals-time-series-dataset/blob/main/images/blocks_description_imgs/roll_rotation_illustration.png" alt="roll_rotation.png" width="300"/>
-  <p>Figure 4: Roll rotation illustration</p>
-</div>
-
 ### Discontinuities interpolation
 
 <div align="center">
@@ -131,9 +117,25 @@ Now for the **roll rotation** (illustrated on figure 4) normalization it's neces
 
 ### Spacial normalization
 
+Bellow is a image of how the spacial normalization process works, on the left you have the original landmarks and on the right is possible to see the rotated ones.
+
 <div align="center">
   <img src="https://github.com/jomas007/biosignals-time-series-dataset/blob/main/images/blocks_description_imgs/spacial_normalization.png" alt="Spacial_normalization.png" width="900"/>
   <p>Figure 5: Example of video frames spacial normalization</p>
+</div>
+
+For the **Z axis** normalization, it was used a default size for a chosen measure. The measure is the distance between the point **1** and point **17** at the figure 3 bellow, the default distance chosen was **100** (this distance is calculated with the euclidean distance using the **x** and **y** coordinates of those points). As the face go backwards the new distance between the 1 and 17 points will decrease, and a scale factor will be increased so it's possible to maintain the distance fo **100**, this scale factor multiplies every other points on the face so it can normalize the whole face using only the default distance between the **1** and **17** points of the face.
+
+Now for the **roll rotation** (illustrated on figure 4) normalization it's necessary to calculate the rotation angle of the head, for this task was used the distance of the center of the eyes, when the eyes are horizontally aligned they form a angle equals to 0, but when you start to rotate the head at the roll rotation, the line connecting the center of the eyes start to form a certain angle with the line between the center of the eyes when the head was at starting position. This angle will be used to multiply all the landmarks points of the face so it can go for it's default position.
+
+<div align="center">
+  <img src="https://github.com/jomas007/biosignals-time-series-dataset/blob/main/images/blocks_description_imgs/face_landmarks.png" alt="face_landmarks.png" width="450"/>
+  <p>Figure 6: Image of the face landmarks points</p>
+</div>
+
+<div align="center">
+  <img src="https://github.com/jomas007/biosignals-time-series-dataset/blob/main/images/blocks_description_imgs/roll_rotation_illustration.png" alt="roll_rotation.png" width="300"/>
+  <p>Figure 7: Roll rotation illustration</p>
 </div>
 
 ### Input
@@ -154,7 +156,7 @@ The Measure Maker Module standardizes measurements based on [FACS](https://www.p
 
 <div align="center">
   <img src="https://github.com/jomas007/biosignals-time-series-dataset/blob/main/images/blocks_description_imgs/measure_maker_img.png" alt="measure_maker.png" width="900"/>
-  <p>Figure 6: Example of measures making</p>
+  <p>Figure 8: Example of measures making</p>
 </div>
 
 ### Inputs
@@ -187,14 +189,14 @@ For the manual labeler we have a little bit different process, it will be respon
 
 <div align="center">
   <img src="https://github.com/jomas007/biosignals-time-series-dataset/blob/main/images/blocks_description_imgs/manual_blocks_resume.png" alt="manual_blocks_resume.png" width="900"/>
-  <p>Figure 7: Manual labeling blocks resume</p>
+  <p>Figure 9: Manual labeling blocks resume</p>
 </div>
 
 Bellow is a brief example of how the **M5.5** step works, the number **1** represents the frames of the video that will be labeled, the number **2** is the time series correspondent to that frames (**MF3** on figure 7) and number **3** is that time series marked with a certain emotion (**MF4** at the figure 7), this case is **anger**. This is a manual process where you choose the initial and final frame to be labeled and the emotion you want to label that interval. This labeled interval will be further used to search this time series pattern at all the videos time series at the dataset folder, when the automatic pattern search finds a similar pattern, it will label that interval of frames with the emotion manually labeled at the seed file.
 
 <div align="center">
   <img src="https://github.com/jomas007/biosignals-time-series-dataset/blob/main/images/blocks_description_imgs/manual_labeler_img.png" alt="manual_labeler_img.png" width="900"/>
-  <p>Figure 8: Manual labeling M5.5 step example</p>
+  <p>Figure 10: Manual labeling M5.5 step example</p>
 </div>
 
 #### Input
@@ -211,7 +213,7 @@ From the previously cataloged [reference patterns](https://github.com/jomas007/b
 
 <div align="center">
   <img src="https://github.com/jomas007/biosignals-time-series-dataset/blob/main/images/blocks_description_imgs/automatic_labeler_img.png" alt="automatic_labeler.png" width="700"/>
-  <p>Figure 8: Labeling process, 1 representing the seeds, 2 representing the measurement time series and 3 representing the labeled series.</p>
+  <p>Figure 11: Labeling process, 1 representing the seeds, 2 representing the measurement time series and 3 representing the labeled series.</p>
 </div>
 
 ### Inputs
