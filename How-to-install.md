@@ -129,7 +129,7 @@ Install conda packages
 
 Install pip packages
 
-    pip install youtube_dl==2021.12.17 pafy==0.5.5 moviepy==1.0.3 notebook dash tensorflow sckit-learn imbalanced-learn optuna
+    pip install youtube_dl==2021.12.17 pafy==0.5.5 moviepy==1.0.3 notebook dash tensorflow scikit-learn imbalanced-learn optuna
 
 ### Using Tensorflow for GPU
 
