@@ -2,6 +2,19 @@
 
 You can check the summary of the videos used at this project at [this notebook](https://github.com/jomas007/biosignals-time-series-dataset/blob/main/00%20-%20Visualizers/00%20-%20Summarize%20Dataset%20Statistics.ipynb)
 
+## Summary
+
+- [Indexer module](#indexer)
+
+- [Video adjuster moule](#video-adjuster-module)
+
+  - [Discontinuities interpolation](#discontinuities-interpolation)
+  - [Spacial Normalization](#spacial-normalization)
+
+- [Measure maker](#measure-maker)
+- [Manual labeler](#manual-labeler-flow-b)
+- [Automatic Labeler](#automatic-labeler)
+
 ## Blocks resume
 
 At the bellow image it's possible to check the macro view of the whole data generating process. At the left you have the dataset folder, witch is responsible to store all the results files from the process, and at the right you have the source codes witch are responsible to process each part of the data generation. Let's go step by step for a better understanding:
