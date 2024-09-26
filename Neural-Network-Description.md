@@ -1,5 +1,7 @@
 # Neural Network Description
 
+In this module, we will explain how the neural network was built. We will first cover the source of the dataset [here](#dataset). This dataset comes from the previous block, the automatic labeler. Here we are going to use the samples marked by this module to train a neural network to identify emotions.
+
 ## Summary
 
 - [Introduction](#introduction)
@@ -16,10 +18,6 @@
 - [Performance Evaluation](#performance-evaluation)
 - [Inferences](#inferences)
 - [Conclusions](#conclusions)
-
-### Introduction
-
-In this module, we will explain how the neural network was built. We will first cover the source of the dataset [here](#dataset).
 
 ### Network Architecture
 
@@ -68,8 +66,6 @@ The dataset is then split into training, test, and validation sets, with 70% for
 - X_Val: (447, 126, 22)
 - Y_Val: (447)
 
-### Hyperparameter Tuning
-
 ### Training
 
 #### Input
@@ -81,6 +77,11 @@ For training, you can use the previously created `DATASET_SEQUENCES_x.CSV` [file
 The result of the training process is a model, which will be used to make inferences on new video data.
 
 ### Training Evaluation
+
+<div align="center">
+  <img src="https://github.com/jomas007/biosignals-time-series-dataset/blob/main/images/neural_network_imgs/Accuracy_and_loss_graphs.png" alt="Accuracy_and_loss.png" width="900"/>
+  <p>Figure 2: Accuracy and loss curves</p>
+</div>
 
 **Model Evaluation Metrics:**
 
@@ -95,6 +96,11 @@ The graphs show that while the model learns from the training data, the validati
 
 ### Performance Evaluation
 
+<div align="center">
+  <img src="https://github.com/jomas007/biosignals-time-series-dataset/blob/main/images/neural_network_imgs/ROC_curve.png" alt="ROC_curve.png" width="900"/>
+  <p>Figure 3:ROC Curve</p>
+</div>
+
 **ROC Curve:**
 
 An AUC of 0.85 indicates good discriminative capacity, meaning the model can distinguish between positive and negative classes effectively.
@@ -104,6 +110,11 @@ An AUC of 0.85 indicates good discriminative capacity, meaning the model can dis
 
 **Shape of the Curve:**  
 The smooth and continuous shape of the curve suggests the model performs consistently across varying classification thresholds.
+
+<div align="center">
+  <img src="https://github.com/jomas007/biosignals-time-series-dataset/blob/main/images/neural_network_imgs/Confusion_matrix.png" alt="Confusion_matrix.png" width="900"/>
+  <p>Figure 4:Confusion matrix</p>
+</div>
 
 **Confusion Matrix:**
 
