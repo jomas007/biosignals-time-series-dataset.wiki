@@ -41,13 +41,7 @@ If you want to use your own videos from locally or online sources follow the fol
 ### Neural network module
 
 - For the neural network process, it's necessary to first prepare the data, for this step is only necessary to run all code cells in [prepare data notebook](https://github.com/jomas007/biosignals-time-series-dataset/blob/main/08%20-%20Neural%20Network/800%20-%20Prepare%20Data.ipynb)
-- After the data is ready, you need to filter the data you are using, for doing so, go for the [filter data notebook](https://github.com/jomas007/biosignals-time-series-dataset/blob/main/08%20-%20Neural%20Network/801%20-%20Data%20Filter.ipynb) at the eighth code cell and select what is the data sequences file you want to filter. After that, go to the tenth code cell and select the measure and the maximum association cost for that measure. 
-- Now it's only needed to run the remaining code cells. Take a look at the eleventh code cell output so you can see what samples was maintained and witch ones were removed. You can also see the amount of sequences before at the ninth code cell and the amount after at the twelfth code cell. So run the last code cell to build the filtered data sequences.
-
-Obs: As the result of this filtering process, a file named like `filtered_sequences_17_m1_30_m3_25_m12_15_e2_20.CSV` will be created in the result sequences folder. This filename description goes like:
-
-`filtered_sequences_[17:data sequences file number]_[m1:first measure]_[30: maximum association cost for first measure]_[m3:second measure]_[25: maximum association cost for second measure]_[m12:third measure]_[15: maximum association cost for third measure]_[e2:fourth measure]_[20: maximum association cost for fourth measure].CSV`
 
 #### Training your model
 
-- For training your model go to the training notebook and just run all the cells in it. The result is going to be a model saved at the folder of the notebook.
+- For training your model go to the training notebook and just run all the cells in it. The result is going to be a model saved at the folder of the notebook. You can also find the training and evaluation process in the same notebook.
