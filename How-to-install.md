@@ -129,16 +129,13 @@ Install conda packages
 
 Install pip packages
 
-**LINUX**
-- ***If you want to use your GPU for inferences or training the neural network on **LINUX OS**, just remove the `tensorflow` package from the installation bellow and after install the tensorflow-gpu as it is explained at the [next topic](#using-tensorflow-for-gpu)***
+    pip install youtube_dl==2021.12.17 pafy==0.5.5 moviepy==1.0.3 notebook dash scikit-learn imbalanced-learn optuna tslearn
 
-  pip install youtube_dl==2021.12.17 pafy==0.5.5 moviepy==1.0.3 notebook dash tensorflow scikit-learn imbalanced-learn optuna tslearn
+### Using tensorflow for CPU
 
-**WINDOWS**
+    pip install tensorflow
 
-   
-
-### Using Tensorflow for GPU on **LINUX OS**
+## Using Tensorflow for GPU on Linux
 
 If you want to use tensorflow on your GPU for training and making inferences at the neural net, just follow the installation guide here bellow. ***Be sure to choose the correct version of the CUDA tool-kit for your drivers versions.***
 
@@ -147,3 +144,17 @@ If you want to use tensorflow on your GPU for training and making inferences at 
 After installing the CUDA tool-kit, run the tensorflow gpu installation for conda (make sure you are at the **my-env** environment previously created)
 
     conda install -c conda-forge tensorflow-gpu
+
+## Using Tensorflow for GPU on Windows
+
+If you want to use your GPU for inferences or training the neural network follow the steps bellow
+
+1. Install the **528.49** NVIDIA driver version [here](https://www.nvidia.com.br/download/driverResults.aspx/199883/br)
+
+2. Install the **cuda-toolkit version 11.8** [here](https://developer.nvidia.com/cuda-11-8-0-download-archive)
+
+3. Install tensorflow (THE TENSORFLOW VERSION MUST BE BELOW 2.11) and cudnn via conda-forge
+
+        conda install -c conda-forge tensorflow=2.10 cudnn=8.1
+
+If there is any doubts left, go at the complete guide [here](https://www.lavivienpost.com/install-tensorflow-gpu-on-windows-complete-guide/)
