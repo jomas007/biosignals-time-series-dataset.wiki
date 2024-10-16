@@ -63,4 +63,4 @@ If you want to **use your own** source of videos:
 ## Future Developments
 
 - Create a better normalization process, for the Yaw and Pitch head movements to be normalized.
-- Inference Models: Create neural network models trained from the labeled dataset.
+- Improve the existent neural network for a better performance.
