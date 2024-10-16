@@ -34,12 +34,7 @@ In general terms, the ideal computational solution in the approach presented abo
 
 The first principle for this previously mentioned proposal to become feasible is the availability of time series data extracted from videos with diverse conditions. Thus, it is necessary to have organized datasets that represent various classes of possibilities that enable the training of the neural networks necessary to meet the functionalities presented in Figure 2.
 
-For the constitution of the dataset, the following stages were listed:
-
-1. Generation of Raw Data, performed from the extraction, normalization, and measurements flow via data from videos in public sources;
-2. Labeling and Qualification, through the search for similarities from previously cataloged reference seeds;
-
-In Figure 3 below, the main modules comprising the two stages (A and B) are indicated.
+In Figure 3 below, the main modules comprising the two stages of the project (A and B) are indicated.
 
 <div align="center">
   <img src="https://github.com/jomas007/biosignals-time-series-dataset/blob/main/images/README_imgs/rect13.png" alt="souza2" width="650"/>
@@ -67,9 +62,5 @@ If you want to **use your own** source of videos:
 
 ## Future Developments
 
-- Automatic Labeler L2: It performs a similarity search disregarding the temporal effect. For example, two series may have different durations, but if they exhibit the same behavior, they should be considered similar.
+- Create a better normalization process, for the Yaw and Pitch head movements to be normalized.
 - Inference Models: Create neural network models trained from the labeled dataset.
-
-## Points for Improvement
-
-Spatial and Temporal Normalizer: Further improve aspects with low image quality.
