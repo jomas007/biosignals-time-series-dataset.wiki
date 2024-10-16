@@ -4,9 +4,9 @@ You can check the summary of the videos used at this project at [this notebook](
 
 ## Summary
 
-- [Indexer module](#indexer)
+- [Indexer](#indexer)
 
-- [Video adjuster moule](#video-adjuster-module)
+- [Video adjuster](#video-adjuster-module)
 
   - [Discontinuities interpolation](#discontinuities-interpolation)
   - [Spacial Normalization](#spacial-normalization)
@@ -21,15 +21,15 @@ At the bellow image it's possible to check the macro view of the whole data gene
 
 1. The **M1.1** and **M1.2** modules receives the **S0** (source video from local file and a list of links from youtube videos located at the video source folder at in_DD-Local and in_REF-Gold respectively) and saves the [basic information](#basic-information-will-be-saved-into-the-vd_infocsv-file) at the **F0** (VD_INFO.CSV) file. [More detailed explanation here](#indexer).
 
-2. After that, the **M2** module receives both the **S0** (same one from the previous step) and the **F0**, witch is the file with the videos information. This module is responsible for extracting the landmarks from each frame of the video, resulting at the **F1** (VD_FEATURES_L1.CSV) file. [More detailed explanation here](#feature-extractor).
+2. After that, the **M2** module receives both the **S0** (same one from the previous step) and the **F0**, wich is the file with the videos information, this file has the video name or link, this will be necessary to find the video if it is local or even on online sources like youtube. This module is responsible for extracting the landmarks from each frame of the video, resulting at the **F1** (VD_FEATURES_L1.CSV) file. [More detailed explanation here](#feature-extractor).
 
-3. Now it's time for the [video adjusting](#video-adjuster-module), here we have the **M3.1** module witch receives the **F1** file and interpolate it's discontinuities, resulting at the **F2** (VD_FEATURES_L2.CSV) file. [More detailed explanation here](#discontinuities-interpolation).
+3. Now it's time for the [video adjusting](#video-adjuster-module), here we have the **M3.1** module witch receives the **F1** file and interpolate it's discontinuities (we consider discontinuites if the landmarks on that frame was not able to be captured, so if this discontinuity is less or equal 5 frames we can interpolate it, if it is more than 5 frames, we just assume that are two diferent series and don't interpolate it), resulting at the **F2** (VD_FEATURES_L2.CSV) file. [More detailed explanation here](#discontinuities-interpolation).
 
 4. Continuing with the [video adjusting](#video-adjuster-module) step, now we proceed for the **M3.2** module, it will receive the **F2** file (video with it's discontinuities interpolated) and apply the spacial normalization at the video, normalizing the **Z axis** and **roll rotation**, resulting at the **F3** (VD_FEATURES_L3.CSV) file. [More detailed explanation here](#spacial-normalization).
 
-5. With the video adjusting step concluded, it's time for the measure making step, **M4**. This module receives the **F3** file and performs the measures in it, resulting at the **F4** (VD_MEASURES_L0.CSV) file. [More detailed explanation here](#measure-maker).
+5. With the video adjusting step concluded, it's time for the measure making step (each measure can be represented like a pair of landmarks, for example, the M3 measure is the pair 49-55 on figure 7), **M4**. This module receives the **F3** file and performs the measures in it, resulting at the **F4** (VD_MEASURES_L0.CSV) file. [More detailed explanation here](#measure-maker).
 
-6. Finally it's time for the automatic labeling process, **M6**. This module will receive both the **F4** and **MF4** (check who is the **MF4** file [here](#manual-labeler-flow-b) at the manual labeling process) files and perform the search for the **MF4** file at all the **F4** files of all the videos, resulting on a **F6** (VD_LABELED_L0.CSV) file for each video. [More detailed explanation here](#automatic-labeler).
+6. Finally it's time for the automatic labeling process, **M6**. This module will receive both the **F4** (representing the entire video) and **MF4** (representing the seed reference that will be searched inside the entire video) files and perform the search for the **MF4** file at all the **F4** files of all the videos, resulting on a **F6** (VD_LABELED_L0.CSV) file for each video. [More detailed explanation here](#automatic-labeler).
 
 <div align="center">
   <img src="https://github.com/jomas007/biosignals-time-series-dataset/blob/main/images/blocks_description_imgs/blocks_resume.png" alt="blocks_resume.png" width="900"/>
@@ -139,23 +139,23 @@ Bellow is a image of how the spacial normalization process works, on the left yo
 
 For the **Z axis** normalization, it was used a default size for a chosen measure. The measure is the distance between the point **1** and point **17** at the figure 3 bellow, the default distance chosen was **100** (this distance is calculated with the euclidean distance using the **x** and **y** coordinates of those points). As the face go backwards the new distance between the 1 and 17 points will decrease, and a scale factor will be increased so it's possible to maintain the distance fo **100**, this scale factor multiplies every other points on the face so it can normalize the whole face using only the default distance between the **1** and **17** points of the face.
 
-Now for the **roll rotation** (illustrated on figure 4) normalization it's necessary to calculate the rotation angle of the head, for this task was used the distance of the center of the eyes, when the eyes are horizontally aligned they form a angle equals to 0, but when you start to rotate the head at the roll rotation, the line connecting the center of the eyes start to form a certain angle with the line between the center of the eyes when the head was at starting position, check this angle on figure 6. This angle will be used to multiply all the landmarks points of the face so it can go for it's default position. This calculus can be seen bellow.
+Now for the **roll rotation** (illustrated on figure 5) normalization it's necessary to calculate the rotation angle of the head, for this task was used the distance of the center of the eyes, when the eyes are horizontally aligned they form a angle equals to 0, but when you start to rotate the head at the roll rotation, the line connecting the center of the eyes start to form a certain angle with the line between the center of the eyes when the head was at starting position, check this angle on figure 7. This angle will be used to multiply all the landmarks points of the face so it can go for it's default position. This calculus can be seen at figure 6 below.
 
-// LATEX
+<div align="center">
+  <img src="https://github.com/jomas007/biosignals-time-series-dataset/blob/main/images/blocks_description_imgs/normalization_equation.png" alt="normalization_equation.png" width="450"/>
+  <p>Figure 6: Equations used for Roll normalization.</p>
+</div>
 
-    rotated_x = x * cos_theta - y * sin_theta
-    rotated_y = x * sin_theta + y * cos_theta
-
-// CRIAR FIGURA COM O ANGULO DE ROTACAO
+<!-- // CRIAR FIGURA COM O ANGULO DE ROTACAO -->
 
 <div align="center">
   <img src="https://github.com/jomas007/biosignals-time-series-dataset/blob/main/images/blocks_description_imgs/face_landmarks.png" alt="face_landmarks.png" width="450"/>
-  <p>Figure 6: Image of the face landmarks points</p>
+  <p>Figure 7: Image of the face landmarks points</p>
 </div>
 
 <div align="center">
   <img src="https://github.com/jomas007/biosignals-time-series-dataset/blob/main/images/blocks_description_imgs/roll_rotation_illustration.png" alt="roll_rotation.png" width="300"/>
-  <p>Figure 7: Roll rotation illustration</p>
+  <p>Figure 8: Roll rotation illustration</p>
 </div>
 
 ### Input
@@ -176,7 +176,7 @@ The Measure Maker Module standardizes measurements based on [FACS](https://www.p
 
 <div align="center">
   <img src="https://github.com/jomas007/biosignals-time-series-dataset/blob/main/images/blocks_description_imgs/measure_maker_img.png" alt="measure_maker.png" width="900"/>
-  <p>Figure 8: Example of measures making</p>
+  <p>Figure 9: Example of measures making</p>
 </div>
 
 ### Inputs
@@ -209,14 +209,14 @@ For the manual labeler we have a little bit different process, it will be respon
 
 <div align="center">
   <img src="https://github.com/jomas007/biosignals-time-series-dataset/blob/main/images/blocks_description_imgs/manual_blocks_resume.png" alt="manual_blocks_resume.png" width="900"/>
-  <p>Figure 9: Manual labeling blocks resume</p>
+  <p>Figure 10: Manual labeling blocks resume</p>
 </div>
 
 Bellow is a brief example of how the **M5.5** step works, the number **1** represents the frames of the video that will be labeled, the number **2** is the time series correspondent to that frames (**MF3** on figure 7) and number **3** is that time series marked with a certain emotion (**MF4** at the figure 7), this case is **anger**. This is a manual process where you choose the initial and final frame to be labeled and the emotion you want to label that interval. This labeled interval will be further used to search this time series pattern at all the videos time series at the dataset folder, when the automatic pattern search finds a similar pattern, it will label that interval of frames with the emotion manually labeled at the seed file.
 
 <div align="center">
   <img src="https://github.com/jomas007/biosignals-time-series-dataset/blob/main/images/blocks_description_imgs/manual_labeler_img.png" alt="manual_labeler_img.png" width="900"/>
-  <p>Figure 10: Manual labeling M5.5 step example</p>
+  <p>Figure 11: Manual labeling M5.5 step example</p>
 </div>
 
 #### Input
@@ -233,7 +233,7 @@ From the previously cataloged [reference patterns](https://github.com/jomas007/b
 
 <div align="center">
   <img src="https://github.com/jomas007/biosignals-time-series-dataset/blob/main/images/blocks_description_imgs/automatic_labeler_img.png" alt="automatic_labeler.png" width="700"/>
-  <p>Figure 11: Labeling process, 1 representing the seeds, 2 representing the measurement time series and 3 representing the labeled series.</p>
+  <p>Figure 12: Labeling process, 1 representing the seeds, 2 representing the measurement time series and 3 representing the labeled series.</p>
 </div>
 
 ### Inputs
