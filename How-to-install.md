@@ -129,11 +129,16 @@ Install conda packages
 
 Install pip packages
 
-***If you want to use your GPU for inferences or training the neural network, just remove the `tensorflow` package from the installation bellow and after install the tensorflow-gpu as it is explained at the [next topic](#using-tensorflow-for-gpu)***
+**LINUX**
+- ***If you want to use your GPU for inferences or training the neural network on **LINUX OS**, just remove the `tensorflow` package from the installation bellow and after install the tensorflow-gpu as it is explained at the [next topic](#using-tensorflow-for-gpu)***
 
-    pip install youtube_dl==2021.12.17 pafy==0.5.5 moviepy==1.0.3 notebook dash tensorflow scikit-learn imbalanced-learn optuna
+  pip install youtube_dl==2021.12.17 pafy==0.5.5 moviepy==1.0.3 notebook dash tensorflow scikit-learn imbalanced-learn optuna tslearn
 
-### Using Tensorflow for GPU
+**WINDOWS**
+
+   
+
+### Using Tensorflow for GPU on **LINUX OS**
 
 If you want to use tensorflow on your GPU for training and making inferences at the neural net, just follow the installation guide here bellow. ***Be sure to choose the correct version of the CUDA tool-kit for your drivers versions.***
 
