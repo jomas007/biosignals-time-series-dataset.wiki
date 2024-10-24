@@ -40,7 +40,7 @@ If you want to use your own videos from locally or online sources follow the fol
 
 ### Neural network module
 
-- For the neural network process, it's necessary to first prepare the data, for this step is only necessary to run all code cells in [prepare data notebook](https://github.com/jomas007/biosignals-time-series-dataset/blob/main/08%20-%20Neural%20Network/800%20-%20Prepare%20Data.ipynb)
+- For the neural network process, it's necessary to first prepare the data, for this step is only necessary to run all code cells in [prepare data notebook](https://github.com/jomas007/biosignals-time-series-dataset/blob/main/07%20-%20Neural%20Network/800%20-%20Prepare%20Data.ipynb)
 
 #### Training your model
 
