@@ -149,7 +149,7 @@ After installing the CUDA tool-kit, run the tensorflow gpu installation for cond
 
 If you want to use your GPU for inferences or training the neural network follow the steps bellow
 
-1. Install the **528.49** NVIDIA driver version [here](https://www.nvidia.com.br/download/driverResults.aspx/199883/br)
+1. Install the latest NVIDIA driver version via GeforceExperience [here](https://www.nvidia.com/en-us/geforce/geforce-experience/)
 
 2. Install the **cuda-toolkit version 11.8** [here](https://developer.nvidia.com/cuda-11-8-0-download-archive)
 
