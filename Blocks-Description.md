@@ -1,5 +1,3 @@
-# Data generation flow
-
 You can check the summary of the videos used at this project at [this notebook](https://github.com/jomas007/biosignals-time-series-dataset/blob/main/00%20-%20Visualizers/00%20-%20Summarize%20Dataset%20Statistics.ipynb)
 
 ## Summary
