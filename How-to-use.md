@@ -18,7 +18,7 @@ If you want to use your own videos from locally or online sources follow the fol
 
 #### Manual Labeler
 
-- At this module you can choose witch video you want to use as the seed. If you want to insert others seeds is only necessary to insert than into [this folder](https://github.com/jomas007/biosignals-time-series-dataset/tree/main/Video-Source/in_REF-Gold/).
+- At this module you can choose which video you want to use as the seed. If you want to insert others seeds, is only necessary to insert than into [this folder](https://github.com/jomas007/biosignals-time-series-dataset/tree/main/Video-Source/in_REF-Gold/).
 - With the videos you want as seeds in the folder, open the following notebooks and run all the code cells in it
     - [Manual labeler Local Indexer](https://github.com/jomas007/biosignals-time-series-dataset/blob/main/05%20-%20Manual%20Labeler/501%20-%20M-Labeler%20Local%20Indexer.ipynb)
     - [Manual labeler Feature Extractor](https://github.com/jomas007/biosignals-time-series-dataset/blob/main/05%20-%20Manual%20Labeler/502%20-%20M-Labeler%20Feature%20Ext%20L1.ipynb)
