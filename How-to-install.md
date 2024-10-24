@@ -129,7 +129,7 @@ Install conda packages
 
 Install pip packages
 
-    pip install youtube_dl==2021.12.17 pafy==0.5.5 moviepy==1.0.3 notebook dash scikit-learn imbalanced-learn optuna tslearn
+    pip install youtube_dl==2021.12.17 pafy==0.5.5 moviepy==1.0.3 notebook dash scikit-learn imbalanced-learn optuna tslearn seaborn
 
 ### Using tensorflow for CPU
 
@@ -153,8 +153,9 @@ If you want to use your GPU for inferences or training the neural network follow
 
 2. Install the **cuda-toolkit version 11.8** [here](https://developer.nvidia.com/cuda-11-8-0-download-archive)
 
-3. Install tensorflow (THE TENSORFLOW VERSION MUST BE BELOW 2.11) and cudnn via conda-forge
-
-        conda install -c conda-forge tensorflow=2.10 cudnn=8.1
-
+3. Install tensorflow via pip (THE TENSORFLOW VERSION MUST BE BELOW 2.11) and cudnn via conda-forge
+        
+        pip install pip install "tensorflow<2.11"
+        conda install -c conda-forge cudnn=8.1
+        
 If there is any doubts left, go at the complete guide [here](https://www.lavivienpost.com/install-tensorflow-gpu-on-windows-complete-guide/)
