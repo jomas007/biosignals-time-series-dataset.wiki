@@ -1,5 +1,3 @@
-# Installation guide
-
 ## Windows
 
 ### Using anaconda to create an environment on Windows and installing the packages
