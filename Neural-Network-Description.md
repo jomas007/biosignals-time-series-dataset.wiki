@@ -1,5 +1,3 @@
-# Neural Network Description
-
 In this module, we will explain how the neural network was built. We will first cover the source of the dataset [here](#dataset). This dataset comes from the previous block, the automatic labeler. Here we are going to use the samples marked by this module to train a neural network to identify emotions.
 
 ## Summary
