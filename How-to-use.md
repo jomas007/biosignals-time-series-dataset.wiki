@@ -43,3 +43,5 @@ If you want to use your own videos from locally or online sources follow the fol
 #### Training your model
 
 - For training your model go to the training notebook and just run all the cells in it. The result is going to be a model saved at the folder of the notebook. You can also find the training and evaluation process in the same notebook.
+
+- If you want to understand or check the model developed in this research as well the results we achieved using this model, check at [this section](https://github.com/jomas007/biosignals-time-series-dataset/wiki/Neural-Network-Description) of the wiki.
