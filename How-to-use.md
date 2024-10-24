@@ -1,3 +1,5 @@
+# How to use the application
+
 ## Do it your self
 
 If you want to use your own videos from locally or online sources follow the following steps
