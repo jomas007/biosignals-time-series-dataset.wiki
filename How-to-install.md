@@ -155,7 +155,7 @@ If you want to use your GPU for inferences or training the neural network follow
 
 3. Install tensorflow via pip (THE TENSORFLOW VERSION MUST BE BELOW 2.11) and cudnn via conda-forge
         
-        pip install pip install "tensorflow<2.11"
+        pip install "tensorflow<2.11"
         conda install -c conda-forge cudnn=8.1
         
 If there is any doubts left, go at the complete guide [here](https://www.lavivienpost.com/install-tensorflow-gpu-on-windows-complete-guide/)
