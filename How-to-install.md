@@ -21,7 +21,7 @@ Download the landmark model
 
 If there are errors while extracting features from YouTube, you'll need to update the youtube_dl and pafy packages. Just follow the instructions below:
 
-- Editing this file: \anaconda3\envs\<my_env>\Lib\site-packages\youtube_dl\extractor\youtube.py in line 1794 as follows:
+- Editing this file: \anaconda3\envs\<bio-signals-dataset_env>\Lib\site-packages\youtube_dl\extractor\youtube.py in line 1794 as follows:
 
     Replace:
 
@@ -31,7 +31,7 @@ If there are errors while extracting features from YouTube, you'll need to updat
 
         1794: 'uploader_id': self._search_regex(r'/(?:channel|user)/([^/?&#]+)', owner_profile_url, 'uploader id', fatal=False) if owner_profile_url else None
 
-- Editing this file: \anaconda3\envs\<my_env>\Lib\site-packages\pafy\backend_youtube_dl.py in lines 53 and 54 as follows:
+- Editing this file: \anaconda3\envs\<bio-signals-dataset_env>\Lib\site-packages\pafy\backend_youtube_dl.py in lines 53 and 54 as follows:
 
     Replace:
 
@@ -67,7 +67,7 @@ Download the landmark model
 
 If there are errors while extracting features from YouTube, you'll need to update the youtube_dl and pafy packages. Just follow the instructions below:
 
-- Editing this file: \anaconda3\envs\<my_env>\Lib\site-packages\youtube_dl\extractor\youtube.py in line 1794 as follows:
+- Editing this file: \anaconda3\envs\<bio-signals-dataset_env>\Lib\site-packages\youtube_dl\extractor\youtube.py in line 1794 as follows:
 
     Replace:
 
@@ -77,7 +77,7 @@ If there are errors while extracting features from YouTube, you'll need to updat
 
         1794: 'uploader_id': self._search_regex(r'/(?:channel|user)/([^/?&#]+)', owner_profile_url, 'uploader id', fatal=False) if owner_profile_url else None
 
-- Editing this file: \anaconda3\envs\<my_env>\Lib\site-packages\pafy\backend_youtube_dl.py in lines 53 and 54 as follows:
+- Editing this file: \anaconda3\envs\<bio-signals-dataset_env>\Lib\site-packages\pafy\backend_youtube_dl.py in lines 53 and 54 as follows:
 
     Replace:
 
@@ -95,13 +95,13 @@ Update Conda packages
 
     conda update --all
 
-Create a conda environment (Here an environment called "**my-env**" will be used to install the packages)
+Create a conda environment (Here an environment called "**bio-signals-dataset_env**" will be used to install the packages)
 
-    conda create --name my-env python=3.8 pip cmake ipython jupyter
+    conda create --name bio-signals-dataset_env python=3.8 pip cmake ipython jupyter
 
 Activate the environment
 
-    conda activate my-env
+    conda activate bio-signals-dataset_env
 
 Install conda packages
 
@@ -121,7 +121,7 @@ If you want to use tensorflow on your GPU for training and making inferences at 
 
 [CUDA tool-kit installation archive](https://developer.nvidia.com/cuda-toolkit-archive)
 
-After installing the CUDA tool-kit, run the tensorflow gpu installation for conda (make sure you are at the **my-env** environment previously created)
+After installing the CUDA tool-kit, run the tensorflow gpu installation for conda (make sure you are at the **bio-signals-dataset_env** environment previously created)
 
     conda install -c conda-forge tensorflow-gpu
 
@@ -134,7 +134,7 @@ If you want to use your GPU for inferences or training the neural network follow
 2. Install the **cuda-toolkit version 11.8** [here](https://developer.nvidia.com/cuda-11-8-0-download-archive)
 
 3. Install tensorflow via pip (THE TENSORFLOW VERSION MUST BE BELOW 2.11) and cudnn via conda-forge
-        
+
         pip install "tensorflow<2.11"
         conda install -c conda-forge cudnn=8.1
         
