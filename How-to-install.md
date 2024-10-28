@@ -1,21 +1,23 @@
-## Windows
+# Windows
 
-### Using anaconda to create an environment on Windows and installing the packages
+## Using anaconda to create an environment on Windows and install the packages
 
-Install Anaconda
+Install Miniconda (The smaller version of anaconda just with the terminal)
 
-- [Download link](https://repo.anaconda.com/archive/Anaconda3-2024.02-1-Windows-x86_64.exe)
+- [Download link](https://repo.anaconda.com/miniconda/Miniconda3-latest-Windows-x86_64.exe)
 
-Open an Anaconda Terminal
+Open an Miniconda Terminal
 
 - Press the `windows key` at your keyboard and type 'anaconda' and them press `enter`.
 
-Go to the ***[conda packages installation](#conda-packages-installation)*** to proceed installing all the packages.
+With the terminal open, go to the ***[conda packages installation](#conda-packages-installation)*** to proceed installing all the packages and came back here to finish the process.
 
 Download the landmark model
 
     curl -O http://dlib.net/files/shape_predictor_68_face_landmarks.dat.bz2
     bzip2 -d shape_predictor_68_face_landmarks.dat.bz2
+
+***The end! Now you are all set to work with the prototype***
 
 ### Running errors on windows
 
@@ -43,11 +45,11 @@ If there are errors while extracting features from YouTube, you'll need to updat
         53: self._likes = self._ydl_info.get('like_count', 0)
         54: self._dislikes = self._ydl_info.get('dislike_count', 0)
 
-## Linux
+# Linux
 
-### Using Miniconda to create an environment on Linux and installing the packages
+## Using Miniconda to create an environment on Linux and install the packages
 
-Install Miniconda
+To install Miniconda just open your linux terminal pressing `ctrl + t` and run the following commands.
 
     wget https://repo.anaconda.com/miniconda/Miniconda3-latest-Linux-x86_64.sh
     sudo chmod 777 Miniconda3-latest-Linux-x86_64.sh
@@ -56,12 +58,14 @@ Install Miniconda
 
 After installing miniconda **RESTART YOUR TERMINAL**
 
-Go to the ***[conda packages installation](#conda-packages-installation)*** to proceed installing all the packages.
+With the terminal open, go to the ***[conda packages installation](#conda-packages-installation)*** to proceed installing all the packages and came back here to finish the process.
 
 Download the landmark model
 
     curl -O http://dlib.net/files/shape_predictor_68_face_landmarks.dat.bz2
     bzip2 -d shape_predictor_68_face_landmarks.dat.bz2
+
+***The end! Now you are all set to work with the prototype***
 
 ### Running errors on linux
 
@@ -113,13 +117,17 @@ Install pip packages
 
 ### Using tensorflow for CPU
 
+***If you want to use the tensorflow running on a GPU **(recommended)**, go [here](#using-tensorflow-for-gpu-on-linux) for LINUX and [here](#using-tensorflow-for-gpu-on-windows) for WINDOWS***, otherwise, if you want to use on the CPU **(not recommended)** run the following command.
+
     pip install tensorflow
 
 ## Using Tensorflow for GPU on Linux
 
-If you want to use tensorflow on your GPU for training and making inferences at the neural net, just follow the installation guide here bellow. ***Be sure to choose the correct version of the CUDA tool-kit for your drivers versions.***
+If you want to use tensorflow on your GPU for training and making inferences at the neural net, just follow the installation guide here bellow.
 
-[CUDA tool-kit installation archive](https://developer.nvidia.com/cuda-toolkit-archive)
+1. Install the latest NVIDIA driver version via GeforceExperience [here](https://www.nvidia.com/en-us/geforce/geforce-experience/)
+
+2. Install the latest cuda tool-kit version [here](https://developer.nvidia.com/cuda-toolkit-archive)
 
 After installing the CUDA tool-kit, run the tensorflow gpu installation for conda (make sure you are at the **bio-signals-dataset_env** environment previously created)
 
@@ -137,5 +145,5 @@ If you want to use your GPU for inferences or training the neural network follow
 
         pip install "tensorflow<2.11"
         conda install -c conda-forge cudnn=8.1
-        
+
 If there is any doubts left, go at the complete guide [here](https://www.lavivienpost.com/install-tensorflow-gpu-on-windows-complete-guide/)
