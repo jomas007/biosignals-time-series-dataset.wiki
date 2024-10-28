@@ -8,7 +8,7 @@ Install Anaconda
 
 Open an Anaconda Terminal
 
-- Press the `windows key` at your keyboard and type 'anaconda terminal' and them press `enter`.
+- Press the `windows key` at your keyboard and type 'anaconda' and them press `enter`.
 
 Go to the ***[conda packages installation](#conda-packages-installation)*** to proceed installing all the packages.
 
@@ -16,15 +16,6 @@ Download the landmark model
 
     curl -O http://dlib.net/files/shape_predictor_68_face_landmarks.dat.bz2
     bzip2 -d shape_predictor_68_face_landmarks.dat.bz2
-
-Copying the landmark model into the folders where it will be needed
-
-    copy shape_predictor_68_face_landmarks.dat "02 - Feature Extraction\"
-    copy shape_predictor_68_face_landmarks.dat "05 - Manual Labeler\"
-
-Removing the landmark from the source folder
-
-    del shape_predictor_68_face_landmarks.dat
 
 ### Running errors on windows
 
@@ -71,15 +62,6 @@ Download the landmark model
 
     curl -O http://dlib.net/files/shape_predictor_68_face_landmarks.dat.bz2
     bzip2 -d shape_predictor_68_face_landmarks.dat.bz2
-
-Copying the landmark model into the folders where it will be needed
-
-    cp shape_predictor_68_face_landmarks.dat ./02\ -\ Feature\ Extraction/
-    cp shape_predictor_68_face_landmarks.dat ./05\ -\ Manual\ Labeler/
-
-Removing the landmark from the source folder
-
-    rm shape_predictor_68_face_landmarks.dat
 
 ### Running errors on linux
 
