@@ -3,7 +3,7 @@ You can check the summary of the videos used at this project at [this notebook](
 ## Summary
 
 - [Indexer](#indexer)
-
+- [Feature extractor](#feature-extractor)
 - [Video adjuster](#video-adjuster-module)
 
   - [Discontinuities interpolation](#discontinuities-interpolation)
