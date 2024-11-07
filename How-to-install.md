@@ -101,7 +101,7 @@ Update Conda packages
 
 Create a conda environment (Here an environment called "**bio-signals-dataset_env**" will be used to install the packages)
 
-    conda create --name bio-signals-dataset_env python=3.8 pip cmake ipython jupyter
+    conda create --name bio-signals-dataset_env python=3.10 pip cmake ipython jupyter
 
 Activate the environment
 
