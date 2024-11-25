@@ -8,7 +8,6 @@ This document provides a comprehensive explanation of neural network prototypes 
   - [Introduction](#introduction)
   - [Dataset](#dataset)
   - [Network Architecture](#network-architecture)
-  - [Hyperparameter Tuning](#hyperparameter-tuning)
   - [Training](#training)
   - [Training Evaluation](#training-evaluation)
   - [Performance Evaluation](#performance-evaluation)
@@ -18,7 +17,6 @@ This document provides a comprehensive explanation of neural network prototypes 
   - [Introduction](#introduction-1)
   - [Dataset](#dataset-1)
   - [Network Architecture](#network-architecture-1)
-  - [Hyperparameter Tuning](#hyperparameter-tuning-1)
   - [Training](#training-1)
   - [Training Evaluation](#training-evaluation-1)
   - [Performance Evaluation](#performance-evaluation-1)
@@ -257,22 +255,24 @@ Below are detailed explanations of the two neural networks developed for the AFE
 
 ---
 
-## AFEW Arousal Neural Network
+## AFEW Neural Networks
 
-### **Introduction**
+### AFEW Arousal Neural Network
+
+#### **Introduction**
 The Arousal Neural Network was developed to classify bio-signal data into two classes: High Arousal and Low Arousal. The network leverages convolutional layers for feature extraction and LSTM layers for capturing temporal relationships.
 
 ---
 
-### **Dataset**
+#### **Dataset**
 
-#### **Data Characteristics**
+##### **Data Characteristics**
 
 - **Timesteps**: 26
 - **Number of Classes**: 2 (High/Low)
 - **Features**: 22
 
-#### **Data Balancing**
+##### **Data Balancing**
 
 | Set         | Shape (X)         | Shape (Y)       | High         | Low          |
 |--------------|-------------------|-----------------|--------------|--------------|
@@ -282,14 +282,14 @@ The Arousal Neural Network was developed to classify bio-signal data into two cl
 
 --- 
 
-### **Network Architecture**
+#### **Network Architecture**
 
 <div align="center">
   <img src="https://github.com/jomas007/biosignals-time-series-dataset/blob/main/images/neural_network_imgs/afew_neural_networks/arousal_neural_network/neural-network-architecture.png" alt="Neural_network_architecture.png" width="900"/>
   <p><strong>Figure 1:</strong> Arousal Neural Network Architecture</p>
 </div>
 
-#### **Key Components**
+##### Key Components
 1. **Convolutional Layers**:
    - Extract spatial features from the input.
    - Filters: 30, Kernel Size: 4.
@@ -306,22 +306,22 @@ The Arousal Neural Network was developed to classify bio-signal data into two cl
     - Kernel Regularizer L2: 0.005
 ---
 
-### **Training Evaluation**
+#### Training Evaluation
 
 <div align="center">
   <img src="https://github.com/jomas007/biosignals-time-series-dataset/blob/main/images/neural_network_imgs/afew_neural_networks/arousal_neural_network/accuracy_and_loss_graphs.png" alt="Accuracy_and_loss.png" width="900"/>
   <p><strong>Figure 2:</strong> Training and Validation Accuracy/Loss Curves</p>
 </div>
 
-#### **Comments**
+##### Comments
 - **Accuracy**: Training and validation accuracy stabilize around 65%.
 - **Loss**: The model shows convergence, with validation loss slightly higher, indicating mild overfitting.
 
 ---
 
-### **Performance Evaluation**
+#### Performance Evaluation
 
-#### ROC Curve
+##### ROC Curve
 <div align="center">
   <img src="https://github.com/jomas007/biosignals-time-series-dataset/blob/main/images/neural_network_imgs/afew_neural_networks/arousal_neural_network/roc_curve.png" alt="ROC_curve.png" width="900"/>
   <p><strong>Figure 3:</strong> ROC Curve</p>
@@ -329,7 +329,7 @@ The Arousal Neural Network was developed to classify bio-signal data into two cl
 
 - **AUC**: 0.79 indicates good discrimination between High and Low Arousal classes.
 
-#### Confusion Matrix
+##### Confusion Matrix
 <div align="center">
   <img src="https://github.com/jomas007/biosignals-time-series-dataset/blob/main/images/neural_network_imgs/afew_neural_networks/arousal_neural_network/confusion_matrix.png" alt="Confusion_matrix.png" width="900"/>
   <p><strong>Figure 4:</strong> Confusion Matrix</p>
@@ -339,21 +339,21 @@ The Arousal Neural Network was developed to classify bio-signal data into two cl
 
 ---
 
-## AFEW Valence Neural Network
+### AFEW Valence Neural Network
 
-### **Introduction**
+#### **Introduction**
 The Valence Neural Network is designed to predict emotional valence: High Valence (positive) and Low Valence (negative). It uses a similar architecture to the Arousal network, with slight modifications for hyperparameters.
 
 ---
 
-### **Dataset**
+#### **Dataset**
 
-#### **Data Characteristics**
+##### **Data Characteristics**
 - **Timesteps**: 27
 - **Number of Classes**: 2 (High/Low Valence)
 - **Features**: 22
 
-#### **Data Balancing**
+##### **Data Balancing**
 | Set         | Shape (X)         | Shape (Y)       | High Valence | Low Valence |
 |--------------|-------------------|-----------------|--------------|-------------|
 | Training     | (900, 27, 22)    | (900, 1)        | 450          | 450         |
@@ -362,14 +362,14 @@ The Valence Neural Network is designed to predict emotional valence: High Valenc
 
 ---
 
-### **Network Architecture**
+#### **Network Architecture**
 
 <div align="center">
   <img src="https://github.com/jomas007/biosignals-time-series-dataset/blob/main/images/neural_network_imgs/afew_neural_networks/valence_neural_network/neural-network-architecture.png" alt="Neural_network_architecture.png" width="900"/>
   <p><strong>Figure 5:</strong> Valence Neural Network Architecture</p>
 </div>
 
-#### **Key Components**
+##### **Key Components**
 1. **Convolutional Layers**:
    - Extract spatial features from the input.
    - Filters: 34, Kernel Size: 2.
@@ -387,22 +387,22 @@ The Valence Neural Network is designed to predict emotional valence: High Valenc
 
 ---
 
-### Training Evaluation
+#### Training Evaluation
 
 <div align="center">
   <img src="https://github.com/jomas007/biosignals-time-series-dataset/blob/main/images/neural_network_imgs/afew_neural_networks/valence_neural_network/accuracy_and_loss_graphs.png" alt="Accuracy_and_loss.png" width="900"/>
   <p><strong>Figure 6:</strong> Training and Validation Accuracy/Loss Curves</p>
 </div>
 
-#### Comments
+##### Comments
 - **Accuracy**: Training and validation accuracy stabilize around 66%.
 - **Loss**: Validation loss fluctuates, indicating potential issues in generalization.
 
 ---
 
-### Performance Evaluation
+#### Performance Evaluation
 
-#### ROC Curve
+##### ROC Curve
 <div align="center">
   <img src="https://github.com/jomas007/biosignals-time-series-dataset/blob/main/images/neural_network_imgs/afew_neural_networks/valence_neural_network/roc_curve.png" alt="ROC_curve.png" width="900"/>
   <p><strong>Figure 7:</strong> ROC Curve</p>
@@ -410,7 +410,7 @@ The Valence Neural Network is designed to predict emotional valence: High Valenc
 
 - **AUC**: 0.68 suggests moderate performance in distinguishing High and Low Valence.
 
-#### Confusion Matrix
+##### Confusion Matrix
 <div align="center">
   <img src="https://github.com/jomas007/biosignals-time-series-dataset/blob/main/images/neural_network_imgs/afew_neural_networks/valence_neural_network/confusion_matrix.png" alt="Confusion_matrix.png" width="900"/>
   <p><strong>Figure 8:</strong> Confusion Matrix</p>
@@ -420,7 +420,7 @@ The Valence Neural Network is designed to predict emotional valence: High Valenc
 
 ---
 
-### Summary of Both Networks
+#### Summary of Both Networks
 
 | Metric           | Arousal Network | Valence Network |
 |-------------------|-----------------|-----------------|
