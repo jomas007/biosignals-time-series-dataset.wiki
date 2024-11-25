@@ -1,7 +1,3 @@
-Here’s the entire README with a polished structure, translated into English, with added comments, and detailed analysis of images and results:
-
----
-
 # Neural Network Module for Emotion Recognition
 
 This document provides a comprehensive explanation of neural network prototypes built to identify emotions based on datasets. It describes the datasets, architectures, training process, and performance evaluations of the models.  
