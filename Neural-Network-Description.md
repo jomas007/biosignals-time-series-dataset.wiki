@@ -347,7 +347,10 @@ Details about the AFEW network development will be provided here.
 
 #### Network Architecture
 
-To be described.
+<div align="center">
+  <img src="https://github.com/jomas007/biosignals-time-series-dataset/blob/main/images/neural_network_imgs/afew_neural_networks/arousal_neural_network/neural-network-architecture.png" alt="Neural_network_architecture.png" width="900"/>
+  <p>Figure 1: Network Architecture</p>
+</div>
 
 #### Hyperparameter Tuning
 
@@ -359,11 +362,24 @@ To be described.
 
 #### Training Evaluation
 
-To be described.
+<div align="center">
+  <img src="https://github.com/jomas007/biosignals-time-series-dataset/blob/main/images/neural_network_imgs/afew_neural_networks/arousal_neural_network/accuracy_and_loss_graphs.png" alt="Accuracy_and_loss.png" width="900"/>
+  <p>Figure 2: Accuracy and loss curves</p>
+</div>
 
 #### Performance Evaluation
 
-To be described.
+<div align="center">
+  <img src="https://github.com/jomas007/biosignals-time-series-dataset/blob/main/images/neural_network_imgs/afew_neural_networks/arousal_neural_network
+/roc_curve.png" alt="ROC_curve.png" width="900"/>
+  <p>Figure 3: ROC Curve</p>
+</div>
+
+<div align="center">
+  <img src="https://github.com/jomas007/biosignals-time-series-dataset/blob/main/images/neural_network_imgs/afew_neural_networks/arousal_neural_network/
+confusion_matrix.png" alt="Confusion_matrix.png" width="900"/>
+  <p>Figure 4: Confusion matrix</p>
+</div>
 
 #### Conclusions
 
@@ -381,7 +397,10 @@ To be described.
 
 #### Network Architecture
 
-To be described.
+<div align="center">
+  <img src="https://github.com/jomas007/biosignals-time-series-dataset/blob/main/images/neural_network_imgs/afew_neural_networks/valence_neural_network/neural-network-architecture.png" alt="Neural_network_architecture.png" width="900"/>
+  <p>Figure 1: Network Architecture</p>
+</div>
 
 #### Hyperparameter Tuning
 
@@ -393,11 +412,24 @@ To be described.
 
 #### Training Evaluation
 
-To be described.
+<div align="center">
+  <img src="https://github.com/jomas007/biosignals-time-series-dataset/blob/main/images/neural_network_imgs/afew_neural_networks/valence_neural_network/accuracy_and_loss_graphs.png" alt="Accuracy_and_loss.png" width="900"/>
+  <p>Figure 2: Accuracy and loss curves</p>
+</div>
 
 #### Performance Evaluation
 
-To be described.
+<div align="center">
+  <img src="https://github.com/jomas007/biosignals-time-series-dataset/blob/main/images/neural_network_imgs/afew_neural_networks/valence_neural_network
+/roc_curve.png" alt="ROC_curve.png" width="900"/>
+  <p>Figure 3: ROC Curve</p>
+</div>
+
+<div align="center">
+  <img src="https://github.com/jomas007/biosignals-time-series-dataset/blob/main/images/neural_network_imgs/afew_neural_networks/valence_neural_network/
+confusion_matrix.png" alt="Confusion_matrix.png" width="900"/>
+  <p>Figure 4: Confusion matrix</p>
+</div>
 
 #### Conclusions
 
