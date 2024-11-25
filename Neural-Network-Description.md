@@ -79,13 +79,21 @@ The architecture integrates Convolutional and LSTM layers, enhancing the network
 
 ---
 
-### Hyperparameter Tuning
-
-Key hyperparameters optimized for this architecture:
-
-- LSTM units: 95
-- Dropout LSTM: 0.417
-- Learning rate: 0.012
+#### **Key Components**
+1. **Convolutional Layers**:
+   - Extract spatial features from the input.
+   - Filters: 16, Kernel Size: 2.
+2. **LSTM Layer**:
+   - Captures temporal dependencies.
+   - LSTM Units: 42.
+3. **Dropout Layers**:
+   - Regularization to reduce overfitting (Conv Dropout: 0.313, LSTM Dropout: 0.389).
+4. **Output Layer**:
+   - Dense layer with softmax activation for binary classification (High/Low Valence).
+5. **Other hyperparameters**
+    - Learning rate: 0.0007
+    - Kernel Regularizer L1: 1.767e-05,
+    - Kernel Regularizer L2: 0.0004
 
 ---
 
@@ -185,6 +193,25 @@ The CK Neural Network is designed for multi-class emotion recognition using the 
 </div>
 
 **Comments:** The architecture adapts well to smaller datasets, leveraging regularization to avoid overfitting.
+
+#### **Key Components**
+
+Key hyperparameters optimized for this architecture:
+
+1. **LSTM units**
+    -  OQUE ESSA CAMADA FAZ E QUANTIDADE DELA: 95
+2. **Dropout LSTM**
+    -  OQUE ESSA CAMADA FAZ E QUANTIDADE DELA: 0.417
+3.  **Learning rate**
+    -  OQUE ESSA CAMADA FAZ E QUANTIDADE DELA: 0.012
+
+### Training
+
+#### Input
+The dataset `DATASET_SEQUENCES_x.CSV` was used for training after preprocessing and balancing.
+
+#### Output
+The trained model predicts emotion classes from new bio-signal data.
 
 ---
 
@@ -360,20 +387,20 @@ The Valence Neural Network is designed to predict emotional valence: High Valenc
 
 ---
 
-### **Training Evaluation**
+### Training Evaluation
 
 <div align="center">
   <img src="https://github.com/jomas007/biosignals-time-series-dataset/blob/main/images/neural_network_imgs/afew_neural_networks/valence_neural_network/accuracy_and_loss_graphs.png" alt="Accuracy_and_loss.png" width="900"/>
   <p><strong>Figure 6:</strong> Training and Validation Accuracy/Loss Curves</p>
 </div>
 
-#### **Comments**
+#### Comments
 - **Accuracy**: Training and validation accuracy stabilize around 66%.
 - **Loss**: Validation loss fluctuates, indicating potential issues in generalization.
 
 ---
 
-### **Performance Evaluation**
+### Performance Evaluation
 
 #### ROC Curve
 <div align="center">
@@ -394,8 +421,6 @@ The Valence Neural Network is designed to predict emotional valence: High Valenc
 ---
 
 ### Summary of Both Networks
-
-
 
 | Metric           | Arousal Network | Valence Network |
 |-------------------|-----------------|-----------------|
