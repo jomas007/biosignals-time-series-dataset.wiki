@@ -19,24 +19,24 @@ In this module, we will explain how the prototypes of neural networks were built
   - [Conclusions](#conclusions)
 
 - [CK Neural Network](#ck-neural-network)
-  - [Introduction](#introduction)
-  - [Dataset](#dataset)
-  - [Network Architecture](#network-architecture)
-  - [Hyperparameter Tuning](#hyperparameter-tuning)
-  - [Training](#training)
-  - [Training Evaluation](#training-evaluation)
-  - [Performance Evaluation](#performance-evaluation)
-  - [Conclusions](#conclusions)
+  - [Introduction](#introduction-1)
+  - [Dataset](#dataset-1)
+  - [Network Architecture](#network-architecture-1)
+  - [Hyperparameter Tuning](#hyperparameter-tuning-1)
+  - [Training](#training-1)
+  - [Training Evaluation](#training-evaluation-1)
+  - [Performance Evaluation](#performance-evaluation-1)
+  - [Conclusions](#conclusions-1)
 
 - [AFEW Neural Network](#afew-neural-network)
-  - [Introduction](#introduction)
-  - [Dataset](#dataset)
-  - [Network Architecture](#network-architecture)
-  - [Hyperparameter Tuning](#hyperparameter-tuning)
-  - [Training](#training)
-  - [Training Evaluation](#training-evaluation)
-  - [Performance Evaluation](#performance-evaluation)
-  - [Conclusions](#conclusions)
+  - [Introduction](#introduction-2)
+  - [Dataset](#dataset-2)
+  - [Network Architecture](#network-architecture-2)
+  - [Hyperparameter Tuning](#hyperparameter-tuning-2)
+  - [Training](#training-2)
+  - [Training Evaluation](#training-evaluation-2)
+  - [Performance Evaluation](#performance-evaluation-2)
+  - [Conclusions](#conclusions-2)
 
 ---
 
@@ -91,11 +91,13 @@ After class balancing and normalization, each matrix is padded to 31 rows, ensur
 ### Network Architecture
 
 <div align="center">
-  <img src="https://github.com/jomas007/biosignals-time-series-dataset/blob/main/images/neural_network_imgs/neural-network-architecture.png" alt="Neural_network_architecture.png" width="900"/>
+  <img src="https://github.com/jomas007/biosignals-time-series-dataset/blob/main/images/neural_network_imgs/bio-signals_neural_network/neural-network-architecture.png" alt="Neural_network_architecture.png" width="900"/>
   <p>Figure 1: Network Architecture</p>
 </div>
 
 The network incorporates convolutional layers, normalization, and LSTMs for advanced feature extraction from time series data.
+
+### Hyperparameter Tuning
 
 ### Training
 
@@ -110,7 +112,7 @@ The result of the training process is a model, which will be used to make infere
 ### Training Evaluation
 
 <div align="center">
-  <img src="https://github.com/jomas007/biosignals-time-series-dataset/blob/main/images/neural_network_imgs/Accuracy_and_loss_graphs.png" alt="Accuracy_and_loss.png" width="900"/>
+  <img src="https://github.com/jomas007/biosignals-time-series-dataset/blob/main/images/neural_network_imgs/bio-signals_neural_network/Accuracy_and_loss_graphs.png" alt="Accuracy_and_loss.png" width="900"/>
   <p>Figure 2: Accuracy and loss curves</p>
 </div>
 
@@ -128,7 +130,7 @@ The result of the training process is a model, which will be used to make infere
 ### Performance Evaluation
 
 <div align="center">
-  <img src="https://github.com/jomas007/biosignals-time-series-dataset/blob/main/images/neural_network_imgs/ROC_curve.png" alt="ROC_curve.png" width="900"/>
+  <img src="https://github.com/jomas007/biosignals-time-series-dataset/blob/main/images/neural_network_imgs/bio-signals_neural_network/ROC_curve.png" alt="ROC_curve.png" width="900"/>
   <p>Figure 3: ROC Curve</p>
 </div>
 
@@ -136,7 +138,7 @@ The result of the training process is a model, which will be used to make infere
 An AUC of 0.85 indicates strong model performance.
 
 <div align="center">
-  <img src="https://github.com/jomas007/biosignals-time-series-dataset/blob/main/images/neural_network_imgs/Confusion_matrix.png" alt="Confusion_matrix.png" width="900"/>
+  <img src="https://github.com/jomas007/biosignals-time-series-dataset/blob/main/images/neural_network_imgs/bio-signals_neural_network/Confusion_matrix.png" alt="Confusion_matrix.png" width="900"/>
   <p>Figure 4: Confusion matrix</p>
 </div>
 
@@ -153,15 +155,90 @@ Details about the CK network development will be provided here.
 
 ### Dataset
 
-To be described.
+Quantidade de cada emoção ANTES DO AUGMENT (agregado por sample_id):
+label
+surprise    81
+happy       65
+disgust     59
+anger       39
+sadness     26
+fear        21
+contempt    18
+Name: count, dtype: int64
+
+Quantidade total (sample_id únicos): 309
+
+===== Data Information =====
+Timesteps: 30
+Number of classes: 7
+Number of features: 22
+
+===== Label Mapping =====
+'anger' -> 0
+'contempt' -> 1
+'disgust' -> 2
+'fear' -> 3
+'happy' -> 4
+'sadness' -> 5
+'surprise' -> 6
+
+===== Data Summary =====
+Shape of X: (339, 30, 22)
+Shape of Y: (339,)
+Sample count per class:
+Class 'anger' (Value 0): 47 samples
+Class 'contempt' (Value 1): 28 samples
+Class 'disgust' (Value 2): 59 samples
+Class 'fear' (Value 3): 26 samples
+Class 'happy' (Value 4): 65 samples
+Class 'sadness' (Value 5): 33 samples
+Class 'surprise' (Value 6): 81 samples
+
+===== Training Set =====
+Shape of X_train: (237, 30, 22)
+Shape of Y_train: (237, 1)
+Class 'anger' (Value 0): 33 samples
+Class 'contempt' (Value 1): 20 samples
+Class 'disgust' (Value 2): 41 samples
+Class 'fear' (Value 3): 18 samples
+Class 'happy' (Value 4): 45 samples
+Class 'sadness' (Value 5): 23 samples
+Class 'surprise' (Value 6): 57 samples
+
+===== Validation Set =====
+Shape of X_val: (51, 30, 22)
+Shape of Y_val: (51, 1)
+Class 'anger' (Value 0): 7 samples
+Class 'contempt' (Value 1): 4 samples
+Class 'disgust' (Value 2): 9 samples
+Class 'fear' (Value 3): 4 samples
+Class 'happy' (Value 4): 10 samples
+Class 'sadness' (Value 5): 5 samples
+Class 'surprise' (Value 6): 12 samples
+
+===== Test Set =====
+Shape of X_test: (51, 30, 22)
+Shape of Y_test: (51, 1)
+Class 'anger' (Value 0): 7 samples
+Class 'contempt' (Value 1): 4 samples
+Class 'disgust' (Value 2): 9 samples
+Class 'fear' (Value 3): 4 samples
+Class 'happy' (Value 4): 10 samples
+Class 'sadness' (Value 5): 5 samples
+Class 'surprise' (Value 6): 12 samples
 
 ### Network Architecture
 
-To be described.
+<div align="center">
+  <img src="https://github.com/jomas007/biosignals-time-series-dataset/blob/main/images/neural_network_imgs/ck+_neural_network/neural-network-architecture.png" alt="Neural_network_architecture.png" width="900"/>
+  <p>Figure 1: Network Architecture</p>
+</div>
+
 
 ### Hyperparameter Tuning
 
-To be described.
+Best params found: {'lstm_units': 95, 'dropout_lstm': 0.41702449854349044, 'learning_rate': 0.012690441398986268}
+
 
 ### Training
 
@@ -169,11 +246,22 @@ To be described.
 
 ### Training Evaluation
 
-To be described.
+<div align="center">
+  <img src="https://github.com/jomas007/biosignals-time-series-dataset/blob/main/images/neural_network_imgs/ck+_neural_network/Accuracy_and_loss_graphs.png" alt="Accuracy_and_loss.png" width="900"/>
+  <p>Figure 2: Accuracy and loss curves</p>
+</div>
 
 ### Performance Evaluation
 
-To be described.
+<div align="center">
+  <img src="https://github.com/jomas007/biosignals-time-series-dataset/blob/main/images/neural_network_imgs/ck+_neural_network/ROC_curve.png" alt="ROC_curve.png" width="900"/>
+  <p>Figure 3: ROC Curve</p>
+</div>
+
+<div align="center">
+  <img src="https://github.com/jomas007/biosignals-time-series-dataset/blob/main/images/neural_network_imgs/ck+_neural_network/Confusion_matrix.png" alt="Confusion_matrix.png" width="900"/>
+  <p>Figure 4: Confusion matrix</p>
+</div>
 
 ### Conclusions
 
