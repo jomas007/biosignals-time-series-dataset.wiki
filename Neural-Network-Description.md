@@ -66,7 +66,7 @@ The dataset contains bio-signal measurements for emotion classification. The dat
 The architecture integrates Convolutional and LSTM layers, enhancing the network's ability to process sequential data.
 
 <div align="center">
-  <img src="https://github.com/jomas007/biosignals-time-series-dataset/blob/main/images/neural_network_imgs/bio-signals_neural_network/neural-network-architecture.png" alt="Neural_network_architecture.png" width="600"/>
+  <img src="https://github.com/jomas007/biosignals-time-series-dataset/blob/main/images/neural_network_imgs/bio-signals_neural_network/neural-network-architecture.png" alt="Neural_network_architecture.png" width="900"/>
   <p><strong>Figure 1:</strong> Bio Signals Network Architecture</p>
 </div>
 
@@ -186,7 +186,7 @@ The CK Neural Network is designed for multi-class emotion recognition using the 
 ### Network Architecture
 
 <div align="center">
-  <img src="https://github.com/jomas007/biosignals-time-series-dataset/blob/main/images/neural_network_imgs/ck+_neural_network/neural-network-architecture.png" alt="Neural_network_architecture.png" width="600"/>
+  <img src="https://github.com/jomas007/biosignals-time-series-dataset/blob/main/images/neural_network_imgs/ck+_neural_network/neural-network-architecture.png" alt="Neural_network_architecture.png" width="900"/>
   <p><strong>Figure 5:</strong> CK Network Architecture</p>
 </div>
 
@@ -285,7 +285,7 @@ The Arousal Neural Network was developed to classify bio-signal data into two cl
 #### **Network Architecture**
 
 <div align="center">
-  <img src="https://github.com/jomas007/biosignals-time-series-dataset/blob/main/images/neural_network_imgs/afew_neural_networks/arousal_neural_network/neural-network-architecture.png" alt="Neural_network_architecture.png" width="600"/>
+  <img src="https://github.com/jomas007/biosignals-time-series-dataset/blob/main/images/neural_network_imgs/afew_neural_networks/arousal_neural_network/neural-network-architecture.png" alt="Neural_network_architecture.png" width="900"/>
   <p><strong>Figure 1:</strong> Arousal Neural Network Architecture</p>
 </div>
 
@@ -365,7 +365,7 @@ The Valence Neural Network is designed to predict emotional valence: High Valenc
 #### **Network Architecture**
 
 <div align="center">
-  <img src="https://github.com/jomas007/biosignals-time-series-dataset/blob/main/images/neural_network_imgs/afew_neural_networks/valence_neural_network/neural-network-architecture.png" alt="Neural_network_architecture.png" width="600"/>
+  <img src="https://github.com/jomas007/biosignals-time-series-dataset/blob/main/images/neural_network_imgs/afew_neural_networks/valence_neural_network/neural-network-architecture.png" alt="Neural_network_architecture.png" width="900"/>
   <p><strong>Figure 5:</strong> Valence Neural Network Architecture</p>
 </div>
 
