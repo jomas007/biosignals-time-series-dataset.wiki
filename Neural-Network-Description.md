@@ -112,7 +112,7 @@ The result of the training process is a model, which will be used to make infere
 ### Training Evaluation
 
 <div align="center">
-  <img src="https://github.com/jomas007/biosignals-time-series-dataset/blob/main/images/neural_network_imgs/bio-signals_neural_network/Accuracy_and_loss_graphs.png" alt="Accuracy_and_loss.png" width="900"/>
+  <img src="https://github.com/jomas007/biosignals-time-series-dataset/blob/main/images/neural_network_imgs/bio-signals_neural_network/accuracy_and_loss_graphs.png" alt="Accuracy_and_loss.png" width="900"/>
   <p>Figure 2: Accuracy and loss curves</p>
 </div>
 
@@ -130,7 +130,7 @@ The result of the training process is a model, which will be used to make infere
 ### Performance Evaluation
 
 <div align="center">
-  <img src="https://github.com/jomas007/biosignals-time-series-dataset/blob/main/images/neural_network_imgs/bio-signals_neural_network/ROC_curve.png" alt="ROC_curve.png" width="900"/>
+  <img src="https://github.com/jomas007/biosignals-time-series-dataset/blob/main/images/neural_network_imgs/bio-signals_neural_network/roc_curve.png" alt="ROC_curve.png" width="900"/>
   <p>Figure 3: ROC Curve</p>
 </div>
 
@@ -138,7 +138,7 @@ The result of the training process is a model, which will be used to make infere
 An AUC of 0.85 indicates strong model performance.
 
 <div align="center">
-  <img src="https://github.com/jomas007/biosignals-time-series-dataset/blob/main/images/neural_network_imgs/bio-signals_neural_network/Confusion_matrix.png" alt="Confusion_matrix.png" width="900"/>
+  <img src="https://github.com/jomas007/biosignals-time-series-dataset/blob/main/images/neural_network_imgs/bio-signals_neural_network/confusion_matrix.png" alt="Confusion_matrix.png" width="900"/>
   <p>Figure 4: Confusion matrix</p>
 </div>
 
@@ -247,19 +247,19 @@ To be described.
 ### Training Evaluation
 
 <div align="center">
-  <img src="https://github.com/jomas007/biosignals-time-series-dataset/blob/main/images/neural_network_imgs/ck+_neural_network/Accuracy_and_loss_graphs.png" alt="Accuracy_and_loss.png" width="900"/>
+  <img src="https://github.com/jomas007/biosignals-time-series-dataset/blob/main/images/neural_network_imgs/ck+_neural_network/accuracy_and_loss_graphs.png" alt="Accuracy_and_loss.png" width="900"/>
   <p>Figure 2: Accuracy and loss curves</p>
 </div>
 
 ### Performance Evaluation
 
 <div align="center">
-  <img src="https://github.com/jomas007/biosignals-time-series-dataset/blob/main/images/neural_network_imgs/ck+_neural_network/ROC_curve.png" alt="ROC_curve.png" width="900"/>
+  <img src="https://github.com/jomas007/biosignals-time-series-dataset/blob/main/images/neural_network_imgs/ck+_neural_network/roc_curve.png" alt="ROC_curve.png" width="900"/>
   <p>Figure 3: ROC Curve</p>
 </div>
 
 <div align="center">
-  <img src="https://github.com/jomas007/biosignals-time-series-dataset/blob/main/images/neural_network_imgs/ck+_neural_network/Confusion_matrix.png" alt="Confusion_matrix.png" width="900"/>
+  <img src="https://github.com/jomas007/biosignals-time-series-dataset/blob/main/images/neural_network_imgs/ck+_neural_network/confusion_matrix.png" alt="Confusion_matrix.png" width="900"/>
   <p>Figure 4: Confusion matrix</p>
 </div>
 
