@@ -1,23 +1,92 @@
-# This module is still in constrution...
+Aqui está o README completo com os ajustes feitos:
 
-In this module, we will explain how the neural network was built. We will first cover the source of the dataset [here](#dataset). This dataset comes from the previous block, the automatic labeler. Here we are going to use the samples marked by this module to train a neural network to identify emotions.
+---
+
+# This module is still in construction
+
+In this module, we will explain how the prototypes of neural networks were built. We will first cover the source of the dataset [here](#bio-signals-dataset). This dataset comes from the previous block, the automatic labeler. Here we are going to use the samples marked by this module to train a neural network to identify emotions.
 
 ## Summary
 
-- [Introduction](#introduction)
-- [Dataset](#dataset)
-    - [Balancing](#balancing)
-    - [Normalization](#normalization)
-- [Dataset Preprocessing](#pre-processing)
-- [Network Architecture](#network-architecture)
-- [Hyperparameter Tuning](#hyperparameter-tuning)
-- [Training](#training)
-    - [Input](#input)
-    - [Output](#output)
-- [Training Evaluation](#training-evaluation)
-- [Performance Evaluation](#performance-evaluation)
-- [Inferences](#inferences)
-- [Conclusions](#conclusions)
+- [Bio Signals Neural Network](#bio-signals-neural-network)
+  - [Introduction](#bio-signals-introduction)
+  - [Dataset](#bio-signals-dataset)
+  - [Network Architecture](#bio-signals-network-architecture)
+  - [Hyperparameter Tuning](#bio-signals-hyperparameter-tuning)
+  - [Training](#bio-signals-training)
+  - [Training Evaluation](#bio-signals-training-evaluation)
+  - [Performance Evaluation](#bio-signals-performance-evaluation)
+  - [Conclusions](#bio-signals-conclusions)
+
+- [CK Neural Network](#ck-neural-network)
+  - [Introduction](#ck-introduction)
+  - [Dataset](#ck-dataset)
+  - [Network Architecture](#ck-network-architecture)
+  - [Hyperparameter Tuning](#ck-hyperparameter-tuning)
+  - [Training](#ck-training)
+  - [Training Evaluation](#ck-training-evaluation)
+  - [Performance Evaluation](#ck-performance-evaluation)
+  - [Conclusions](#ck-conclusions)
+
+- [AFEW Neural Network](#afew-neural-network)
+  - [Introduction](#afew-introduction)
+  - [Dataset](#afew-dataset)
+  - [Network Architecture](#afew-network-architecture)
+  - [Hyperparameter Tuning](#afew-hyperparameter-tuning)
+  - [Training](#afew-training)
+  - [Training Evaluation](#afew-training-evaluation)
+  - [Performance Evaluation](#afew-performance-evaluation)
+  - [Conclusions](#afew-conclusions)
+
+---
+
+## Bio Signals Neural Network
+
+### Introduction
+
+This section introduces the development of the neural network trained on bio-signal datasets, including its architecture and training process.
+
+### Dataset
+
+First, we prepare the data from all the labeled videos in the [Dataset folder](https://github.com/jomas007/biosignals-time-series-dataset/tree/main/Dataset) and consolidate it into a single file, called `DATASET_SEQUENCES_x.CSV` ([example](https://github.com/jomas007/biosignals-time-series-dataset/blob/main/08%20-%20Neural%20Network/result_sequences/DATASET_SEQUENCES_2.CSV)).
+
+This dataset is the result of the marking process described in flow 5.5.2. It consists of 3046 matrices, with varying row counts and 22 columns. Each matrix represents an emotion, where the rows represent frames and the columns represent facial measurements and some additional information.
+
+After class balancing and normalization, each matrix is padded to 31 rows, ensuring consistency. The dataset is split into training (70%), test (15%), and validation (15%) sets.
+
+**Split Summary:**
+
+**Data Before Balancing**
+- Shape of X: (3046, 31, 22)
+- Shape of Y: (3046,)
+- Sample count per class:
+- Class 'happy' (Value 0): 1138 samples
+- Class 'neutral' (Value 1): 1908 samples
+
+**Data After Balancing**
+- Shape of X: (2276, 31, 22)
+- Shape of Y: (2276,)
+- Sample count per class:
+- Class 'happy' (Value 0): 1138 samples
+- Class 'neutral' (Value 1): 1138 samples
+
+**Training Set**
+- Shape of X_train: (1592, 31, 22)
+- Shape of Y_train: (1592, 1)
+- Class 'happy' (Value 0): 796 samples
+- Class 'neutral' (Value 1): 796 samples
+
+**Validation Set**
+- Shape of X_val: (342, 31, 22)
+- Shape of Y_val: (342, 1)
+- Class 'happy' (Value 0): 171 samples
+- Class 'neutral' (Value 1): 171 samples
+
+**Test Set**
+- Shape of X_test: (342, 31, 22)
+- Shape of Y_test: (342, 1)
+- Class 'happy' (Value 0): 171 samples
+- Class 'neutral' (Value 1): 171 samples
 
 ### Network Architecture
 
@@ -26,51 +95,13 @@ In this module, we will explain how the neural network was built. We will first 
   <p>Figure 1: Network Architecture</p>
 </div>
 
-The architecture of the main network is significantly more complex than the one trained for CK+, as convolutional and normalization layers were incorporated into this structure. The complexity increases proportionally to the size of the sample set and the features for each sample. In this case, the generated dataset reached a volume about 20 times larger than CK+ and contains 81 more timesteps per time series.
-
-In detail, the additional layers in this neural network are:
-
-- **Convolution Layer:** 1D convolution to extract local features from the time series, useful for detecting local patterns over time.
-- **Batch Normalization:** Normalizes activations of the previous layer, helping to speed up training and reduce overfitting.
-- **MaxPooling1D:** Reduces the dimensionality of the features, consolidating information and reducing the number of parameters.
-- **Dropout:** Applied again for regularization, after the pooling layer.
-- **LSTM:** Similar to the LSTM layer in the CK+ network, but it receives pre-processed inputs from convolutional and pooling layers.
-- **Flatten:** Flattens the LSTM output into a single dimension, preparing it for the dense layer.
-
-The main network is an evolution of the CK+ network, designed to handle overfitting better and cope with a more complex and robust dataset.
-
-### Dataset
-
-First, we prepare the data from all the labeled videos in the [Dataset folder](https://github.com/jomas007/biosignals-time-series-dataset/tree/main/Dataset) and consolidate it into a single file, called `DATASET_SEQUENCES_x.CSV` ([example](https://github.com/jomas007/biosignals-time-series-dataset/blob/main/08%20-%20Neural%20Network/result_sequences/DATASET_SEQUENCES_2.CSV)).
-
-This dataset is the result of the marking process described in flow 5.5.2. It consists of 3,704 matrices, with varying row counts and 29 columns. Each matrix represents an emotion, where the rows represent frames and the columns represent facial measurements and some additional information.
-
-Among the 3,704 occurrences, there are 1,488 samples of 'happy' and 2,216 samples of 'neutral'. The data balancing process aims to equalize the number of samples per class. After balancing, we have 2,976 matrices: 1,488 'happy' samples and 1,488 'neutral' samples.
-
-In addition to class balancing, normalization of each sample's size is required to ensure equal row counts for all matrices. After this process, each matrix was padded to have 126 rows, which was the maximum sample length found in the dataset.
-
-The dataset is then split into training, test, and validation sets, with 70% for training, 15% for testing, and 15% for validation. Below is the summary:
-
-**Training Set:**
-- 1,041 'happy' samples and 1,041 'neutral' samples
-- X_Train: (2,082, 126, 22)
-- Y_Train: (2,082)
-
-**Test Set:**
-- 224 'happy' samples and 223 'neutral' samples
-- X_Test: (447, 126, 22)
-- Y_Test: (447)
-
-**Validation Set:**
-- 223 'happy' samples and 224 'neutral' samples
-- X_Val: (447, 126, 22)
-- Y_Val: (447)
+The network incorporates convolutional layers, normalization, and LSTMs for advanced feature extraction from time series data.
 
 ### Training
 
 #### Input
 
-For training, you can use the previously created `DATASET_SEQUENCES_x.CSV` [file](https://github.com/jomas007/biosignals-time-series-dataset/blob/main/08%20-%20Neural%20Network/result_sequences/DATASET_SEQUENCES_17.CSV) or its [filtered version](https://github.com/jomas007/biosignals-time-series-dataset/blob/main/08%20-%20Neural%20Network/result_sequences/filtered_sequences_17_m1_30_m3_25_m12_15_e2_20.CSV).
+You can use the previously created `DATASET_SEQUENCES_x.CSV` [file](https://github.com/jomas007/biosignals-time-series-dataset/blob/main/08%20-%20Neural%20Network/result_sequences/DATASET_SEQUENCES_17.CSV) or its [filtered version](https://github.com/jomas007/biosignals-time-series-dataset/blob/main/08%20-%20Neural%20Network/result_sequences/filtered_sequences_17_m1_30_m3_25_m12_15_e2_20.CSV).
 
 #### Output
 
@@ -83,39 +114,107 @@ The result of the training process is a model, which will be used to make infere
   <p>Figure 2: Accuracy and loss curves</p>
 </div>
 
-**Model Evaluation Metrics:**
+**Model Metrics:**
 
-**Accuracy:**  
-- **Training Accuracy:** The training accuracy gradually increases, stabilizing around 75%.  
-- **Validation Accuracy:** The validation accuracy follows the training trend but with greater volatility, stabilizing between 70-75%.
+**Accuracy:**
 
-The graphs show that while the model learns from the training data, the validation metrics suggest room for optimization. The model demonstrates reasonable generalization capacity.
+- Training accuracy stabilizes around 75%.
+- Validation accuracy stabilizes between 70-75%.
 
-**Loss:**  
-- Peaks in the validation loss suggest the model may be sensitive to nuances in the validation data. Despite these fluctuations, both training and validation losses converge towards a value around 0.5.
+**Loss:**
+
+- Training and validation losses converge toward 0.5, showing room for optimization.
 
 ### Performance Evaluation
 
 <div align="center">
   <img src="https://github.com/jomas007/biosignals-time-series-dataset/blob/main/images/neural_network_imgs/ROC_curve.png" alt="ROC_curve.png" width="900"/>
-  <p>Figure 3:ROC Curve</p>
+  <p>Figure 3: ROC Curve</p>
 </div>
 
-**ROC Curve:**
-
-An AUC of 0.85 indicates good discriminative capacity, meaning the model can distinguish between positive and negative classes effectively.
-
-**Consistency Between Training and Testing:**  
-- **Balance:** The consistent AUC across training and test sets suggests the model is not significantly overfitting, which is crucial for reliable generalization.
-
-**Shape of the Curve:**  
-The smooth and continuous shape of the curve suggests the model performs consistently across varying classification thresholds.
+**AUC:**  
+An AUC of 0.85 indicates strong model performance.
 
 <div align="center">
   <img src="https://github.com/jomas007/biosignals-time-series-dataset/blob/main/images/neural_network_imgs/Confusion_matrix.png" alt="Confusion_matrix.png" width="900"/>
-  <p>Figure 4:Confusion matrix</p>
+  <p>Figure 4: Confusion matrix</p>
 </div>
 
-**Confusion Matrix:**
+**Confusion Matrix:**  
+Balanced performance, with room to reduce false positives.
 
-The model shows balanced performance between classes in terms of recall but tends to have slightly more false positives for class 1. Precision and recall rates above 74% align with the observed AUC, indicating overall good classification performance, with room for improvement in reducing false positives and false negatives.
+---
+
+## CK Neural Network
+
+### Introduction
+
+Details about the CK network development will be provided here.
+
+### Dataset
+
+To be described.
+
+### Network Architecture
+
+To be described.
+
+### Hyperparameter Tuning
+
+To be described.
+
+### Training
+
+To be described.
+
+### Training Evaluation
+
+To be described.
+
+### Performance Evaluation
+
+To be described.
+
+### Conclusions
+
+To be described.
+
+---
+
+## AFEW Neural Network
+
+### Introduction
+
+Details about the AFEW network development will be provided here.
+
+### Dataset
+
+To be described.
+
+### Network Architecture
+
+To be described.
+
+### Hyperparameter Tuning
+
+To be described.
+
+### Training
+
+To be described.
+
+### Training Evaluation
+
+To be described.
+
+### Performance Evaluation
+
+To be described.
+
+### Conclusions
+
+To be described.
+
+---
+
+Se precisar de algo mais ou de ajuda para preencher as seções em branco, é só avisar!
