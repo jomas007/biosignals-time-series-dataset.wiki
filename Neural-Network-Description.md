@@ -82,9 +82,10 @@ The architecture integrates Convolutional and LSTM layers, enhancing the network
 ### Hyperparameter Tuning
 
 Key hyperparameters optimized for this architecture:
-- LSTM units
-- Dropout rates
-- Learning rate
+
+- LSTM units: 95
+- Dropout LSTM: 0.417
+- Learning rate: 0.012
 
 ---
 
@@ -210,6 +211,13 @@ The CK Neural Network is designed for multi-class emotion recognition using the 
   <p><strong>Figure 8:</strong> Confusion Matrix</p>
 </div>
 
+FALE SOBRE ESSAS METRICAS 
+
+Accuracy: 0.75
+Precision: 0.73
+Recall: 0.75
+F1-Score: 0.73
+
 ---
 
 ### Conclusions
@@ -256,16 +264,19 @@ The Arousal Neural Network was developed to classify bio-signal data into two cl
 
 #### **Key Components**
 1. **Convolutional Layers**:
-   - Extract spatial features from input sequences.
-   - Filters: 43, Kernel Size: 5.
+   - Extract spatial features from the input.
+   - Filters: 30, Kernel Size: 4.
 2. **LSTM Layer**:
-   - Captures sequential patterns and long-term dependencies.
-   - LSTM Units: 145.
+   - Captures temporal dependencies.
+   - LSTM Units: 134.
 3. **Dropout Layers**:
-   - Regularization to reduce overfitting (Conv Dropout: 0.33, LSTM Dropout: 0.24).
+   - Regularization to reduce overfitting (Conv Dropout: 0.296, LSTM Dropout: 0.395).
 4. **Output Layer**:
-   - Dense layer with softmax activation for binary classification (High/Low Arousal).
-
+   - Dense layer with softmax activation for binary classification (High/Low Valence).
+5. **Other hyperparameters**
+    - Learning rate: 0.004
+    - Kernel Regularizer L1: 4.457
+    - Kernel Regularizer L2: 0.005
 ---
 
 ### **Training Evaluation**
@@ -334,14 +345,18 @@ The Valence Neural Network is designed to predict emotional valence: High Valenc
 #### **Key Components**
 1. **Convolutional Layers**:
    - Extract spatial features from the input.
-   - Filters: 23, Kernel Size: 3.
+   - Filters: 34, Kernel Size: 2.
 2. **LSTM Layer**:
    - Captures temporal dependencies.
-   - LSTM Units: 65.
+   - LSTM Units: 25.
 3. **Dropout Layers**:
-   - Regularization to reduce overfitting (Conv Dropout: 0.28, LSTM Dropout: 0.32).
+   - Regularization to reduce overfitting (Conv Dropout: 0.423, LSTM Dropout: 0.335).
 4. **Output Layer**:
    - Dense layer with softmax activation for binary classification (High/Low Valence).
+5. **Other hyperparameters**
+    - Learning rate: 0.001
+    - Kernel Regularizer L1: 0.0005
+    - Kernel Regularizer L2: 3.628e-09
 
 ---
 
