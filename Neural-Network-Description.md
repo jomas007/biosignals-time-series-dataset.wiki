@@ -376,8 +376,7 @@ To be described.
 </div>
 
 <div align="center">
-  <img src="https://github.com/jomas007/biosignals-time-series-dataset/blob/main/images/neural_network_imgs/afew_neural_networks/arousal_neural_network/
-confusion_matrix.png" alt="Confusion_matrix.png" width="900"/>
+  <img src="https://github.com/jomas007/biosignals-time-series-dataset/blob/main/images/neural_network_imgs/afew_neural_networks/arousal_neural_network/confusion_matrix.png" alt="Confusion_matrix.png" width="900"/>
   <p>Figure 4: Confusion matrix</p>
 </div>
 
