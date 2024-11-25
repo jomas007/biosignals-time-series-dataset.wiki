@@ -74,7 +74,7 @@ The architecture integrates Convolutional and LSTM layers, enhancing the network
 - Convolutional layers extract spatial features from bio-signals.
 - LSTM layers capture temporal dependencies critical for sequence modeling.
 - Dropout and Batch Normalization prevent overfitting and improve generalization.
-
+ 
 ---
 
 #### **Key Components**
