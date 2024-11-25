@@ -161,6 +161,16 @@ The CK Neural Network is designed for multi-class emotion recognition using the 
 #### After Augmentation
 - **Samples**: 339
 
+| Emotion   | Samples (Before Augmentation) | Samples (After Augmentation) |
+|-----------|-------------------------------|------------------------------|
+| Anger     | 39                            | 47                           |
+| Contempt  | 18                            | 28                           |
+| Disgust   | 59                            | 59                           |
+| Fear      | 21                            | 26                           |
+| Happy     | 65                            | 65                           |
+| Sadness   | 26                            | 33                           |
+| Surprise  | 81                            | 81                           |
+
 #### Split Summary
 | Set         | Shape (X)         | Shape (Y)       | Classes |
 |--------------|-------------------|-----------------|---------|
