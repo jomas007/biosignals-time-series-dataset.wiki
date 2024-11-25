@@ -28,17 +28,26 @@ In this module, we will explain how the prototypes of neural networks were built
   - [Performance Evaluation](#performance-evaluation-1)
   - [Conclusions](#conclusions-1)
 
-- [AFEW Neural Network](#afew-neural-network)
-  - [Introduction](#introduction-2)
-  - [Dataset](#dataset-2)
-  - [Network Architecture](#network-architecture-2)
-  - [Hyperparameter Tuning](#hyperparameter-tuning-2)
-  - [Training](#training-2)
-  - [Training Evaluation](#training-evaluation-2)
-  - [Performance Evaluation](#performance-evaluation-2)
-  - [Conclusions](#conclusions-2)
+- [AFEW Neural Networks](#afew-neural-network)
+  - [AFEW Arousal Neural Network](#afew-arousal-neural-network)
+    - [Introduction](#introduction-2)
+    - [Dataset](#dataset-2)
+    - [Network Architecture](#network-architecture-2)
+    - [Hyperparameter Tuning](#hyperparameter-tuning-2)
+    - [Training](#training-2)
+    - [Training Evaluation](#training-evaluation-2)
+    - [Performance Evaluation](#performance-evaluation-2)
+    - [Conclusions](#conclusions-2)
 
----
+  - [AFEW Valence Neural Network](#afew-valence-neural-network)
+    - [Introduction](#introduction-3)
+    - [Dataset](#dataset-3)
+    - [Network Architecture](#network-architecture-3)
+    - [Hyperparameter Tuning](#hyperparameter-tuning-3)
+    - [Training](#training-3)
+    - [Training Evaluation](#training-evaluation-3)
+    - [Performance Evaluation](#performance-evaluation-3)
+    - [Conclusions](#conclusions-3)
 
 ## Bio Signals Neural Network
 
@@ -144,6 +153,10 @@ An AUC of 0.85 indicates strong model performance.
 
 **Confusion Matrix:**  
 Balanced performance, with room to reduce false positives.
+
+#### Conclusions
+
+To be described.
 
 ---
 
@@ -282,35 +295,71 @@ To be described.
 
 ## AFEW Neural Network
 
-### Introduction
+### Afew Arousal Neural Network
+
+#### Introduction
 
 Details about the AFEW network development will be provided here.
 
-### Dataset
+#### Dataset
 
 To be described.
 
-### Network Architecture
+#### Network Architecture
 
 To be described.
 
-### Hyperparameter Tuning
+#### Hyperparameter Tuning
 
 To be described.
 
-### Training
+#### Training
 
 To be described.
 
-### Training Evaluation
+#### Training Evaluation
 
 To be described.
 
-### Performance Evaluation
+#### Performance Evaluation
 
 To be described.
 
-### Conclusions
+#### Conclusions
+
+To be described.
+
+### Afew Valence Neural Network
+
+#### Introduction
+
+Details about the AFEW network development will be provided here.
+
+#### Dataset
+
+To be described.
+
+#### Network Architecture
+
+To be described.
+
+#### Hyperparameter Tuning
+
+To be described.
+
+#### Training
+
+To be described.
+
+#### Training Evaluation
+
+To be described.
+
+#### Performance Evaluation
+
+To be described.
+
+#### Conclusions
 
 To be described.
 
