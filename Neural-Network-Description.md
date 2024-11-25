@@ -252,9 +252,7 @@ The AFEW Neural Networks focus on two emotional dimensions:
 
 #### Valence
 - **Accuracy**: 56%
-- **AUC**: 0
-
-.68
+- **AUC**: 0.68
 - **Confusion Matrix**: The model struggles to differentiate positive/negative valence reliably.
 
 ---
