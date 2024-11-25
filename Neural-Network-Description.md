@@ -168,64 +168,64 @@ Name: count, dtype: int64
 
 Quantidade total (sample_id únicos): 309
 
-===== Data Information =====
-Timesteps: 30
-Number of classes: 7
-Number of features: 22
+**Data Information**
+- Timesteps: 30
+- Number of classes: 7
+- Number of features: 22
 
-===== Label Mapping =====
-'anger' -> 0
-'contempt' -> 1
-'disgust' -> 2
-'fear' -> 3
-'happy' -> 4
-'sadness' -> 5
-'surprise' -> 6
+**Label Mapping**
+- 'anger' -> 0
+- 'contempt' -> 1
+- 'disgust' -> 2
+- 'fear' -> 3
+- 'happy' -> 4
+- 'sadness' -> 5
+- 'surprise' -> 6
 
-===== Data Summary =====
-Shape of X: (339, 30, 22)
-Shape of Y: (339,)
-Sample count per class:
-Class 'anger' (Value 0): 47 samples
-Class 'contempt' (Value 1): 28 samples
-Class 'disgust' (Value 2): 59 samples
-Class 'fear' (Value 3): 26 samples
-Class 'happy' (Value 4): 65 samples
-Class 'sadness' (Value 5): 33 samples
-Class 'surprise' (Value 6): 81 samples
+**Data Summary**
+- Shape of X: (339, 30, 22)
+- Shape of Y: (339,)
+- Sample count per class:
+- Class 'anger' (Value 0): 47 samples
+- Class 'contempt' (Value 1): 28 samples
+- Class 'disgust' (Value 2): 59 samples
+- Class 'fear' (Value 3): 26 samples
+- Class 'happy' (Value 4): 65 samples
+- Class 'sadness' (Value 5): 33 samples
+- Class 'surprise' (Value 6): 81 samples
 
-===== Training Set =====
-Shape of X_train: (237, 30, 22)
-Shape of Y_train: (237, 1)
-Class 'anger' (Value 0): 33 samples
-Class 'contempt' (Value 1): 20 samples
-Class 'disgust' (Value 2): 41 samples
-Class 'fear' (Value 3): 18 samples
-Class 'happy' (Value 4): 45 samples
-Class 'sadness' (Value 5): 23 samples
-Class 'surprise' (Value 6): 57 samples
+**Training Set**
+- Shape of X_train: (237, 30, 22)
+- Shape of Y_train: (237, 1)
+- Class 'anger' (Value 0): 33 samples
+- Class 'contempt' (Value 1): 20 samples
+- Class 'disgust' (Value 2): 41 samples
+- Class 'fear' (Value 3): 18 samples
+- Class 'happy' (Value 4): 45 samples
+- Class 'sadness' (Value 5): 23 samples
+- Class 'surprise' (Value 6): 57 samples
 
-===== Validation Set =====
-Shape of X_val: (51, 30, 22)
-Shape of Y_val: (51, 1)
-Class 'anger' (Value 0): 7 samples
-Class 'contempt' (Value 1): 4 samples
-Class 'disgust' (Value 2): 9 samples
-Class 'fear' (Value 3): 4 samples
-Class 'happy' (Value 4): 10 samples
-Class 'sadness' (Value 5): 5 samples
-Class 'surprise' (Value 6): 12 samples
+**Validation Set**
+- Shape of X_val: (51, 30, 22)
+- Shape of Y_val: (51, 1)
+- Class 'anger' (Value 0): 7 samples
+- Class 'contempt' (Value 1): 4 samples
+- Class 'disgust' (Value 2): 9 samples
+- Class 'fear' (Value 3): 4 samples
+- Class 'happy' (Value 4): 10 samples
+- Class 'sadness' (Value 5): 5 samples
+- Class 'surprise' (Value 6): 12 samples
 
-===== Test Set =====
-Shape of X_test: (51, 30, 22)
-Shape of Y_test: (51, 1)
-Class 'anger' (Value 0): 7 samples
-Class 'contempt' (Value 1): 4 samples
-Class 'disgust' (Value 2): 9 samples
-Class 'fear' (Value 3): 4 samples
-Class 'happy' (Value 4): 10 samples
-Class 'sadness' (Value 5): 5 samples
-Class 'surprise' (Value 6): 12 samples
+**Test Set**
+- Shape of X_test: (51, 30, 22)
+- Shape of Y_test: (51, 1)
+- Class 'anger' (Value 0): 7 samples
+- Class 'contempt' (Value 1): 4 samples
+- Class 'disgust' (Value 2): 9 samples
+- Class 'fear' (Value 3): 4 samples
+- Class 'happy' (Value 4): 10 samples
+- Class 'sadness' (Value 5): 5 samples
+- Class 'surprise' (Value 6): 12 samples
 
 ### Network Architecture
 
