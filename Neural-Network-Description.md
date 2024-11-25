@@ -353,7 +353,7 @@ The Valence Neural Network is designed to predict emotional valence: High Valenc
 </div>
 
 #### **Comments**
-- **Accuracy**: Training and validation accuracy stabilize around 56%.
+- **Accuracy**: Training and validation accuracy stabilize around 66%.
 - **Loss**: Validation loss fluctuates, indicating potential issues in generalization.
 
 ---
