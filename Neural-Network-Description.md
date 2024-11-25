@@ -143,6 +143,11 @@ The result of the training process is a model, which will be used to make infere
   <p>Figure 3: ROC Curve</p>
 </div>
 
+Accuracy: 0.80
+Precision: 0.80
+Recall: 0.80
+F1-Score: 0.80
+
 **AUC:**  
 An AUC of 0.85 indicates strong model performance.
 
@@ -287,6 +292,11 @@ To be described.
   <p>Figure 4: Confusion matrix</p>
 </div>
 
+Accuracy: 0.75
+Precision: 0.73
+Recall: 0.75
+F1-Score: 0.73
+
 ### Conclusions
 
 To be described.
@@ -354,7 +364,8 @@ Details about the AFEW network development will be provided here.
 
 #### Hyperparameter Tuning
 
-To be described.
+params = {'conv_filters': 43, 'kernel_size': 5, 'lstm_units': 145, 'dropout_conv': 0.32637355805043977, 'dropout_lstm': 0.2370430852353591, 'learning_rate': 7.917781181243878e-05, 'kernel_regularizer_l1': 0.0007690285741501394, 'kernel_regularizer_l2': 8.728170483644189e-05}
+
 
 #### Training
 
@@ -379,6 +390,11 @@ To be described.
   <p>Figure 4: Confusion matrix</p>
 </div>
 
+Accuracy: 0.65
+Precision: 0.66
+Recall: 0.65
+F1-Score: 0.65
+
 #### Conclusions
 
 To be described.
@@ -391,7 +407,47 @@ Details about the AFEW network development will be provided here.
 
 #### Dataset
 
-To be described.
+**Data Information**
+- Timesteps: 27
+- Number of classes: 2
+- Number of features: 22
+
+**Label Mapping**
+- 'high' -> 0
+- 'low' -> 1
+
+**Data Before Balancing**
+- Shape of X: (1452, 27, 22)
+- Shape of Y: (1452,)
+- Sample count per class:
+- Class 'high' (Value 0): 808 samples
+- Class 'low' (Value 1): 644 samples
+
+**Data After Balancing**
+- Shape of X: (1288, 27, 22)
+- Shape of Y: (1288,)
+- Sample count per class:
+- Class 'high' (Value 0): 644 samples
+- Class 'low' (Value 1): 644 samples
+
+**Training Set**
+- Shape of X_train: (900, 27, 22)
+- Shape of Y_train: (900, 1)
+- Class 'high' (Value 0): 450 samples
+- Class 'low' (Value 1): 450 samples
+
+**Validation Set**
+- Shape of X_val: (194, 27, 22)
+- Shape of Y_val: (194, 1)
+- Class 'high' (Value 0): 97 samples
+- Class 'low' (Value 1): 97 samples
+
+**Test Set**
+- Shape of X_test: (194, 27, 22)
+- Shape of Y_test: (194, 1)
+- Class 'high' (Value 0): 97 samples
+- Class 'low' (Value 1): 97 samples
+
 
 #### Network Architecture
 
@@ -402,7 +458,7 @@ To be described.
 
 #### Hyperparameter Tuning
 
-To be described.
+Best params found: {'conv_filters': 23, 'kernel_size': 3, 'lstm_units': 65, 'dropout_conv': 0.2758425822707516, 'dropout_lstm': 0.3199563384498149, 'learning_rate': 0.0017161628546610616, 'kernel_regularizer_l1': 0.00024578445738074876, 'kernel_regularizer_l2': 9.957042545527352e-09}
 
 #### Training
 
@@ -426,6 +482,11 @@ To be described.
   <img src="https://github.com/jomas007/biosignals-time-series-dataset/blob/main/images/neural_network_imgs/afew_neural_networks/valence_neural_network/confusion_matrix.png" alt="Confusion_matrix.png" width="900"/>
   <p>Figure 4: Confusion matrix</p>
 </div>
+
+Accuracy: 0.56
+Precision: 0.56
+Recall: 0.56
+F1-Score: 0.56
 
 #### Conclusions
 
