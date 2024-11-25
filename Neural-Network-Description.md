@@ -66,7 +66,7 @@ The dataset contains bio-signal measurements for emotion classification. The dat
 The architecture integrates Convolutional and LSTM layers, enhancing the network's ability to process sequential data.
 
 <div align="center">
-  <img src="https://github.com/jomas007/biosignals-time-series-dataset/blob/main/images/neural_network_imgs/bio-signals_neural_network/neural-network-architecture.png" alt="Neural_network_architecture.png" width="900"/>
+  <img src="https://github.com/jomas007/biosignals-time-series-dataset/blob/main/images/neural_network_imgs/bio-signals_neural_network/neural-network-architecture.png" alt="Neural_network_architecture.png" width="600"/>
   <p><strong>Figure 1:</strong> Bio Signals Network Architecture</p>
 </div>
 
@@ -108,7 +108,7 @@ The trained model predicts emotion classes from new bio-signal data.
 ### Training Evaluation
 
 <div align="center">
-  <img src="https://github.com/jomas007/biosignals-time-series-dataset/blob/main/images/neural_network_imgs/bio-signals_neural_network/accuracy_and_loss_graphs.png" alt="Accuracy_and_loss.png" width="900"/>
+  <img src="https://github.com/jomas007/biosignals-time-series-dataset/blob/main/images/neural_network_imgs/bio-signals_neural_network/accuracy_and_loss_graphs.png" alt="Accuracy_and_loss.png" width="600"/>
   <p><strong>Figure 2:</strong> Training and Validation Accuracy/Loss Curves</p>
 </div>
 
@@ -122,7 +122,7 @@ The trained model predicts emotion classes from new bio-signal data.
 
 #### ROC Curve
 <div align="center">
-  <img src="https://github.com/jomas007/biosignals-time-series-dataset/blob/main/images/neural_network_imgs/bio-signals_neural_network/roc_curve.png" alt="ROC_curve.png" width="900"/>
+  <img src="https://github.com/jomas007/biosignals-time-series-dataset/blob/main/images/neural_network_imgs/bio-signals_neural_network/roc_curve.png" alt="ROC_curve.png" width="600"/>
   <p><strong>Figure 3:</strong> ROC Curve</p>
 </div>
 
@@ -131,7 +131,7 @@ The trained model predicts emotion classes from new bio-signal data.
 
 #### Confusion Matrix
 <div align="center">
-  <img src="https://github.com/jomas007/biosignals-time-series-dataset/blob/main/images/neural_network_imgs/bio-signals_neural_network/confusion_matrix.png" alt="Confusion_matrix.png" width="900"/>
+  <img src="https://github.com/jomas007/biosignals-time-series-dataset/blob/main/images/neural_network_imgs/bio-signals_neural_network/confusion_matrix.png" alt="Confusion_matrix.png" width="600"/>
   <p><strong>Figure 4:</strong> Confusion Matrix</p>
 </div>
 
@@ -186,7 +186,7 @@ The CK Neural Network is designed for multi-class emotion recognition using the 
 ### Network Architecture
 
 <div align="center">
-  <img src="https://github.com/jomas007/biosignals-time-series-dataset/blob/main/images/neural_network_imgs/ck+_neural_network/neural-network-architecture.png" alt="Neural_network_architecture.png" width="900"/>
+  <img src="https://github.com/jomas007/biosignals-time-series-dataset/blob/main/images/neural_network_imgs/ck+_neural_network/neural-network-architecture.png" alt="Neural_network_architecture.png" width="600"/>
   <p><strong>Figure 5:</strong> CK Network Architecture</p>
 </div>
 
@@ -216,7 +216,7 @@ The trained model predicts emotion classes from new bio-signal data.
 ### Training Evaluation
 
 <div align="center">
-  <img src="https://github.com/jomas007/biosignals-time-series-dataset/blob/main/images/neural_network_imgs/ck+_neural_network/accuracy_and_loss_graphs.png" alt="Accuracy_and_loss.png" width="900"/>
+  <img src="https://github.com/jomas007/biosignals-time-series-dataset/blob/main/images/neural_network_imgs/ck+_neural_network/accuracy_and_loss_graphs.png" alt="Accuracy_and_loss.png" width="600"/>
   <p><strong>Figure 6:</strong> Accuracy/Loss Curves</p>
 </div>
 
@@ -226,13 +226,13 @@ The trained model predicts emotion classes from new bio-signal data.
 
 #### ROC Curve
 <div align="center">
-  <img src="https://github.com/jomas007/biosignals-time-series-dataset/blob/main/images/neural_network_imgs/ck+_neural_network/roc_curve.png" alt="ROC_curve.png" width="900"/>
+  <img src="https://github.com/jomas007/biosignals-time-series-dataset/blob/main/images/neural_network_imgs/ck+_neural_network/roc_curve.png" alt="ROC_curve.png" width="600"/>
   <p><strong>Figure 7:</strong> ROC Curve</p>
 </div>
 
 #### Confusion Matrix
 <div align="center">
-  <img src="https://github.com/jomas007/biosignals-time-series-dataset/blob/main/images/neural_network_imgs/ck+_neural_network/confusion_matrix.png" alt="Confusion_matrix.png" width="900"/>
+  <img src="https://github.com/jomas007/biosignals-time-series-dataset/blob/main/images/neural_network_imgs/ck+_neural_network/confusion_matrix.png" alt="Confusion_matrix.png" width="600"/>
   <p><strong>Figure 8:</strong> Confusion Matrix</p>
 </div>
 
@@ -285,7 +285,7 @@ The Arousal Neural Network was developed to classify bio-signal data into two cl
 #### **Network Architecture**
 
 <div align="center">
-  <img src="https://github.com/jomas007/biosignals-time-series-dataset/blob/main/images/neural_network_imgs/afew_neural_networks/arousal_neural_network/neural-network-architecture.png" alt="Neural_network_architecture.png" width="900"/>
+  <img src="https://github.com/jomas007/biosignals-time-series-dataset/blob/main/images/neural_network_imgs/afew_neural_networks/arousal_neural_network/neural-network-architecture.png" alt="Neural_network_architecture.png" width="600"/>
   <p><strong>Figure 1:</strong> Arousal Neural Network Architecture</p>
 </div>
 
@@ -309,7 +309,7 @@ The Arousal Neural Network was developed to classify bio-signal data into two cl
 #### Training Evaluation
 
 <div align="center">
-  <img src="https://github.com/jomas007/biosignals-time-series-dataset/blob/main/images/neural_network_imgs/afew_neural_networks/arousal_neural_network/accuracy_and_loss_graphs.png" alt="Accuracy_and_loss.png" width="900"/>
+  <img src="https://github.com/jomas007/biosignals-time-series-dataset/blob/main/images/neural_network_imgs/afew_neural_networks/arousal_neural_network/accuracy_and_loss_graphs.png" alt="Accuracy_and_loss.png" width="600"/>
   <p><strong>Figure 2:</strong> Training and Validation Accuracy/Loss Curves</p>
 </div>
 
@@ -323,7 +323,7 @@ The Arousal Neural Network was developed to classify bio-signal data into two cl
 
 ##### ROC Curve
 <div align="center">
-  <img src="https://github.com/jomas007/biosignals-time-series-dataset/blob/main/images/neural_network_imgs/afew_neural_networks/arousal_neural_network/roc_curve.png" alt="ROC_curve.png" width="900"/>
+  <img src="https://github.com/jomas007/biosignals-time-series-dataset/blob/main/images/neural_network_imgs/afew_neural_networks/arousal_neural_network/roc_curve.png" alt="ROC_curve.png" width="600"/>
   <p><strong>Figure 3:</strong> ROC Curve</p>
 </div>
 
@@ -331,7 +331,7 @@ The Arousal Neural Network was developed to classify bio-signal data into two cl
 
 ##### Confusion Matrix
 <div align="center">
-  <img src="https://github.com/jomas007/biosignals-time-series-dataset/blob/main/images/neural_network_imgs/afew_neural_networks/arousal_neural_network/confusion_matrix.png" alt="Confusion_matrix.png" width="900"/>
+  <img src="https://github.com/jomas007/biosignals-time-series-dataset/blob/main/images/neural_network_imgs/afew_neural_networks/arousal_neural_network/confusion_matrix.png" alt="Confusion_matrix.png" width="600"/>
   <p><strong>Figure 4:</strong> Confusion Matrix</p>
 </div>
 
@@ -365,7 +365,7 @@ The Valence Neural Network is designed to predict emotional valence: High Valenc
 #### **Network Architecture**
 
 <div align="center">
-  <img src="https://github.com/jomas007/biosignals-time-series-dataset/blob/main/images/neural_network_imgs/afew_neural_networks/valence_neural_network/neural-network-architecture.png" alt="Neural_network_architecture.png" width="900"/>
+  <img src="https://github.com/jomas007/biosignals-time-series-dataset/blob/main/images/neural_network_imgs/afew_neural_networks/valence_neural_network/neural-network-architecture.png" alt="Neural_network_architecture.png" width="600"/>
   <p><strong>Figure 5:</strong> Valence Neural Network Architecture</p>
 </div>
 
@@ -390,7 +390,7 @@ The Valence Neural Network is designed to predict emotional valence: High Valenc
 #### Training Evaluation
 
 <div align="center">
-  <img src="https://github.com/jomas007/biosignals-time-series-dataset/blob/main/images/neural_network_imgs/afew_neural_networks/valence_neural_network/accuracy_and_loss_graphs.png" alt="Accuracy_and_loss.png" width="900"/>
+  <img src="https://github.com/jomas007/biosignals-time-series-dataset/blob/main/images/neural_network_imgs/afew_neural_networks/valence_neural_network/accuracy_and_loss_graphs.png" alt="Accuracy_and_loss.png" width="600"/>
   <p><strong>Figure 6:</strong> Training and Validation Accuracy/Loss Curves</p>
 </div>
 
@@ -404,7 +404,7 @@ The Valence Neural Network is designed to predict emotional valence: High Valenc
 
 ##### ROC Curve
 <div align="center">
-  <img src="https://github.com/jomas007/biosignals-time-series-dataset/blob/main/images/neural_network_imgs/afew_neural_networks/valence_neural_network/roc_curve.png" alt="ROC_curve.png" width="900"/>
+  <img src="https://github.com/jomas007/biosignals-time-series-dataset/blob/main/images/neural_network_imgs/afew_neural_networks/valence_neural_network/roc_curve.png" alt="ROC_curve.png" width="600"/>
   <p><strong>Figure 7:</strong> ROC Curve</p>
 </div>
 
@@ -412,7 +412,7 @@ The Valence Neural Network is designed to predict emotional valence: High Valenc
 
 ##### Confusion Matrix
 <div align="center">
-  <img src="https://github.com/jomas007/biosignals-time-series-dataset/blob/main/images/neural_network_imgs/afew_neural_networks/valence_neural_network/confusion_matrix.png" alt="Confusion_matrix.png" width="900"/>
+  <img src="https://github.com/jomas007/biosignals-time-series-dataset/blob/main/images/neural_network_imgs/afew_neural_networks/valence_neural_network/confusion_matrix.png" alt="Confusion_matrix.png" width="600"/>
   <p><strong>Figure 8:</strong> Confusion Matrix</p>
 </div>
 
