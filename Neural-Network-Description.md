@@ -289,7 +289,7 @@ The Arousal Neural Network was developed to classify bio-signal data into two cl
   <p><strong>Figure 3:</strong> ROC Curve</p>
 </div>
 
-- **AUC**: 0.75 indicates good discrimination between High and Low Arousal classes.
+- **AUC**: 0.79 indicates good discrimination between High and Low Arousal classes.
 
 #### Confusion Matrix
 <div align="center">
@@ -384,8 +384,8 @@ The Valence Neural Network is designed to predict emotional valence: High Valenc
 
 | Metric           | Arousal Network | Valence Network |
 |-------------------|-----------------|-----------------|
-| Accuracy          | 70%             | xx%             |
-| AUC               | 0.79            | xx            |
+| Accuracy          | 70%             | 63%             |
+| AUC               | 0.79            | 0.68            |
 | Strengths         | Good balance    | Moderate        |
 | Weaknesses        | Slight overfitting | Generalization issues |
 
