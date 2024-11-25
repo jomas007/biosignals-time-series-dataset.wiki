@@ -155,18 +155,29 @@ Details about the CK network development will be provided here.
 
 ### Dataset
 
-Quantidade de cada emoção ANTES DO AUGMENT (agregado por sample_id):
-label
-surprise    81
-happy       65
-disgust     59
-anger       39
-sadness     26
-fear        21
-contempt    18
-Name: count, dtype: int64
+Amount of each emotion sample BEFORE data augmentation:
 
-Quantidade total (sample_id únicos): 309
+- surprise:    81
+- happy:       65
+- disgust:     59
+- anger:       39
+- sadness:     26
+- fear:        21
+- contempt:    18
+Total: 309
+
+Amount of each emotion sample AFTER data augmentation:
+
+- surprise:    81
+- happy:       65
+- disgust:     59
+- anger:       47
+- sadness:     33
+- fear:        26
+- contempt:    28
+Total: 339
+
+#### Detailed dataset description
 
 **Data Information**
 - Timesteps: 30
