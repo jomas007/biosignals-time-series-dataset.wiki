@@ -243,9 +243,9 @@ The Arousal Neural Network was developed to classify bio-signal data into two cl
 |--------------|-------------------|-----------------|--------------|--------------|
 | Training     | (1018, 26, 22)   | (1018, 1)       | 509          | 509          |
 | Validation   | (219, 26, 22)    | (219, 1)        | 109          | 110          |
-| Test         | (219, 26, 22)    | (219, 1)        | 110          | 109          | 
+| Test         | (219, 26, 22)    | (219, 1)        | 110          | 109          |
 
----
+--- 
 
 ### **Network Architecture**
 
@@ -380,10 +380,12 @@ The Valence Neural Network is designed to predict emotional valence: High Valenc
 
 ### Summary of Both Networks
 
+
+
 | Metric           | Arousal Network | Valence Network |
 |-------------------|-----------------|-----------------|
-| Accuracy          | 65%             | 56%             |
-| AUC               | 0.75            | 0.68            |
+| Accuracy          | 70%             | xx%             |
+| AUC               | 0.79            | xx            |
 | Strengths         | Good balance    | Moderate        |
 | Weaknesses        | Slight overfitting | Generalization issues |
 
