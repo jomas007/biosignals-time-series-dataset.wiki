@@ -218,43 +218,173 @@ The CK Neural Network achieves moderate performance, but the class imbalance and
 
 ---
 
-## AFEW Neural Networks
-
-### Introduction
-
-The AFEW Neural Networks focus on two emotional dimensions:
-1. Arousal (High/Low)
-2. Valence (Positive/Negative)
+Below are detailed explanations of the two neural networks developed for the AFEW dataset: Arousal and Valence networks. These networks are tailored to predict two emotional dimensions—arousal (high/low) and valence (positive/negative)—from the dataset.
 
 ---
 
-### Dataset
+## AFEW Arousal Neural Network
 
-#### Arousal Dataset
-| Set         | Shape (X)         | Shape (Y)       | Classes |
-|--------------|-------------------|-----------------|---------|
-| Training     | (900, 27, 22)    | (900, 1)        | 2       |
-| Validation   | (194, 27, 22)    | (194, 1)        | 2       |
-| Test         | (194, 27, 22)    | (194, 1)        | 2       |
+### **Introduction**
+The Arousal Neural Network was developed to classify bio-signal data into two classes: High Arousal and Low Arousal. The network leverages convolutional layers for feature extraction and LSTM layers for capturing temporal relationships.
 
 ---
 
-### Performance Evaluation
+### **Dataset**
 
-#### Arousal
-- **Accuracy**: 65%
-- **AUC**: 0.75
-- **Confusion Matrix**: Balanced performance across high and low arousal classes.
+#### **Data Characteristics**
 
-#### Valence
-- **Accuracy**: 56%
-- **AUC**: 0.68
-- **Confusion Matrix**: The model struggles to differentiate positive/negative valence reliably.
+- **Timesteps**: 26
+- **Number of Classes**: 2 (High/Low)
+- **Features**: 22
+
+#### **Data Balancing**
+
+| Set         | Shape (X)         | Shape (Y)       | High         | Low          |
+|--------------|-------------------|-----------------|--------------|--------------|
+| Training     | (1018, 26, 22)   | (1018, 1)       | 509          | 509          |
+| Validation   | (219, 26, 22)    | (219, 1)        | 109          | 110          |
+| Test         | (219, 26, 22)    | (219, 1)        | 110          | 109          | 
+
+---
+
+### **Network Architecture**
+
+<div align="center">
+  <img src="https://github.com/jomas007/biosignals-time-series-dataset/blob/main/images/neural_network_imgs/afew_neural_networks/arousal_neural_network/neural-network-architecture.png" alt="Neural_network_architecture.png" width="900"/>
+  <p><strong>Figure 1:</strong> Arousal Neural Network Architecture</p>
+</div>
+
+#### **Key Components**
+1. **Convolutional Layers**:
+   - Extract spatial features from input sequences.
+   - Filters: 43, Kernel Size: 5.
+2. **LSTM Layer**:
+   - Captures sequential patterns and long-term dependencies.
+   - LSTM Units: 145.
+3. **Dropout Layers**:
+   - Regularization to reduce overfitting (Conv Dropout: 0.33, LSTM Dropout: 0.24).
+4. **Output Layer**:
+   - Dense layer with softmax activation for binary classification (High/Low Arousal).
 
 ---
 
-### Conclusions
+### **Training Evaluation**
 
-While the AFEW models provide a foundation for dimensional emotion recognition, results highlight the complexity of predicting nuanced emotional states. More data and advanced modeling techniques could enhance accuracy.
+<div align="center">
+  <img src="https://github.com/jomas007/biosignals-time-series-dataset/blob/main/images/neural_network_imgs/afew_neural_networks/arousal_neural_network/accuracy_and_loss_graphs.png" alt="Accuracy_and_loss.png" width="900"/>
+  <p><strong>Figure 2:</strong> Training and Validation Accuracy/Loss Curves</p>
+</div>
+
+#### **Comments**
+- **Accuracy**: Training and validation accuracy stabilize around 65%.
+- **Loss**: The model shows convergence, with validation loss slightly higher, indicating mild overfitting.
 
 ---
+
+### **Performance Evaluation**
+
+#### ROC Curve
+<div align="center">
+  <img src="https://github.com/jomas007/biosignals-time-series-dataset/blob/main/images/neural_network_imgs/afew_neural_networks/arousal_neural_network/roc_curve.png" alt="ROC_curve.png" width="900"/>
+  <p><strong>Figure 3:</strong> ROC Curve</p>
+</div>
+
+- **AUC**: 0.75 indicates good discrimination between High and Low Arousal classes.
+
+#### Confusion Matrix
+<div align="center">
+  <img src="https://github.com/jomas007/biosignals-time-series-dataset/blob/main/images/neural_network_imgs/afew_neural_networks/arousal_neural_network/confusion_matrix.png" alt="Confusion_matrix.png" width="900"/>
+  <p><strong>Figure 4:</strong> Confusion Matrix</p>
+</div>
+
+- The model performs well, though some misclassifications are observed.
+
+---
+
+## AFEW Valence Neural Network
+
+### **Introduction**
+The Valence Neural Network is designed to predict emotional valence: High Valence (positive) and Low Valence (negative). It uses a similar architecture to the Arousal network, with slight modifications for hyperparameters.
+
+---
+
+### **Dataset**
+
+#### **Data Characteristics**
+- **Timesteps**: 27
+- **Number of Classes**: 2 (High/Low Valence)
+- **Features**: 22
+
+#### **Data Balancing**
+| Set         | Shape (X)         | Shape (Y)       | High Valence | Low Valence |
+|--------------|-------------------|-----------------|--------------|-------------|
+| Training     | (900, 27, 22)    | (900, 1)        | 450          | 450         |
+| Validation   | (194, 27, 22)    | (194, 1)        | 97           | 97          |
+| Test         | (194, 27, 22)    | (194, 1)        | 97           | 97          |
+
+---
+
+### **Network Architecture**
+
+<div align="center">
+  <img src="https://github.com/jomas007/biosignals-time-series-dataset/blob/main/images/neural_network_imgs/afew_neural_networks/valence_neural_network/neural-network-architecture.png" alt="Neural_network_architecture.png" width="900"/>
+  <p><strong>Figure 5:</strong> Valence Neural Network Architecture</p>
+</div>
+
+#### **Key Components**
+1. **Convolutional Layers**:
+   - Extract spatial features from the input.
+   - Filters: 23, Kernel Size: 3.
+2. **LSTM Layer**:
+   - Captures temporal dependencies.
+   - LSTM Units: 65.
+3. **Dropout Layers**:
+   - Regularization to reduce overfitting (Conv Dropout: 0.28, LSTM Dropout: 0.32).
+4. **Output Layer**:
+   - Dense layer with softmax activation for binary classification (High/Low Valence).
+
+---
+
+### **Training Evaluation**
+
+<div align="center">
+  <img src="https://github.com/jomas007/biosignals-time-series-dataset/blob/main/images/neural_network_imgs/afew_neural_networks/valence_neural_network/accuracy_and_loss_graphs.png" alt="Accuracy_and_loss.png" width="900"/>
+  <p><strong>Figure 6:</strong> Training and Validation Accuracy/Loss Curves</p>
+</div>
+
+#### **Comments**
+- **Accuracy**: Training and validation accuracy stabilize around 56%.
+- **Loss**: Validation loss fluctuates, indicating potential issues in generalization.
+
+---
+
+### **Performance Evaluation**
+
+#### ROC Curve
+<div align="center">
+  <img src="https://github.com/jomas007/biosignals-time-series-dataset/blob/main/images/neural_network_imgs/afew_neural_networks/valence_neural_network/roc_curve.png" alt="ROC_curve.png" width="900"/>
+  <p><strong>Figure 7:</strong> ROC Curve</p>
+</div>
+
+- **AUC**: 0.68 suggests moderate performance in distinguishing High and Low Valence.
+
+#### Confusion Matrix
+<div align="center">
+  <img src="https://github.com/jomas007/biosignals-time-series-dataset/blob/main/images/neural_network_imgs/afew_neural_networks/valence_neural_network/confusion_matrix.png" alt="Confusion_matrix.png" width="900"/>
+  <p><strong>Figure 8:</strong> Confusion Matrix</p>
+</div>
+
+- The model has difficulty differentiating between High and Low Valence, as shown by significant misclassifications.
+
+---
+
+### Summary of Both Networks
+
+| Metric           | Arousal Network | Valence Network |
+|-------------------|-----------------|-----------------|
+| Accuracy          | 65%             | 56%             |
+| AUC               | 0.75            | 0.68            |
+| Strengths         | Good balance    | Moderate        |
+| Weaknesses        | Slight overfitting | Generalization issues |
+
+These networks serve as baselines for dimensional emotion recognition. While the Arousal Network achieves promising results, the Valence Network needs further optimization and potentially larger datasets to improve performance.
