@@ -303,7 +303,47 @@ Details about the AFEW network development will be provided here.
 
 #### Dataset
 
-To be described.
+**Data Information**
+
+- Timesteps: 27
+- Number of classes: 2
+- Number of features: 22
+
+**Label Mapping**
+- 'high' -> 0
+- 'low' -> 1
+
+**Data Before Balancing**
+- Shape of X: (1452, 27, 22)
+- Shape of Y: (1452,)
+- Sample count per class:
+- Class 'high' (Value 0): 808 samples
+- Class 'low' (Value 1): 644 samples
+
+**Data After Balancing**
+- Shape of X: (1288, 27, 22)
+- Shape of Y: (1288,)
+- Sample count per class:
+- Class 'high' (Value 0): 644 samples
+- Class 'low' (Value 1): 644 samples
+
+**Training Set**
+- Shape of X_train: (900, 27, 22)
+- Shape of Y_train: (900, 1)
+- Class 'high' (Value 0): 450 samples
+- Class 'low' (Value 1): 450 samples
+
+**Validation Set**
+- Shape of X_val: (194, 27, 22)
+- Shape of Y_val: (194, 1)
+- Class 'high' (Value 0): 97 samples
+- Class 'low' (Value 1): 97 samples
+
+**Test Set**
+- Shape of X_test: (194, 27, 22)
+- Shape of Y_test: (194, 1)
+- Class 'high' (Value 0): 97 samples
+- Class 'low' (Value 1): 97 samples
 
 #### Network Architecture
 
