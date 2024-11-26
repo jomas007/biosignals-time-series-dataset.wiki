@@ -139,6 +139,14 @@ The trained model predicts emotion classes from new bio-signal data.
 - Balanced classification performance.
 - Minimal false positives and false negatives, though further optimization is possible.
 
+##### Key Observations
+
+- Architecture: Effective combination of convolutional layers (for spatial feature extraction) and LSTM layers (for temporal dynamics).
+- Performance:
+- Accuracy: ~75%, indicating a solid baseline.
+- AUC: 0.85, showing strong classification potential.
+- Confusion Matrix: Balanced performance with minimal misclassification.
+
 ---
 
 ### Conclusions
@@ -196,12 +204,15 @@ The CK Neural Network is designed for multi-class emotion recognition using the 
 
 Key hyperparameters optimized for this architecture:
 
-1. **LSTM units**
-    -  OQUE ESSA CAMADA FAZ E QUANTIDADE DELA: 95
+1. **LSTM layer**
+    - Captures temporal dependencies in sequential data.
+    - LSTM units: 95 uni
 2. **Dropout LSTM**
-    -  OQUE ESSA CAMADA FAZ E QUANTIDADE DELA: 0.417
-3.  **Learning rate**
-    -  OQUE ESSA CAMADA FAZ E QUANTIDADE DELA: 0.012
+    - Regularizes the model by preventing overfitting, randomly dropping 41.7% of connections.
+    - Quantity: 0.417
+3. **Learning rate**
+    - Controls the speed of weight adjustments during training.
+    - Quantity: 0.012
 
 ### Training
 
@@ -236,12 +247,21 @@ The trained model predicts emotion classes from new bio-signal data.
   <p><strong>Figure 8:</strong> Confusion Matrix</p>
 </div>
 
-FALE SOBRE ESSAS METRICAS 
+**Performance Metrics Analysis**
 
-Accuracy: 0.75
-Precision: 0.73
-Recall: 0.75
-F1-Score: 0.73
+The CK Neural Network achieved the following key performance metrics:
+
+- Accuracy (0.75):
+  - Indicates that the model correctly classified 75% of the test samples across all classes. This shows a good baseline performance given the dataset's limited size and class imbalance.
+
+- Precision (0.73):
+  - Demonstrates that 73% of the predictions for a specific class were correct. This is particularly important for minimizing false positives in multi-class emotion recognition.
+
+- Recall (0.75):
+  - Indicates that the model correctly identified 75% of the true samples for each class. This is critical for ensuring the model captures most true cases, especially for underrepresented classes like Contempt and Fear.
+
+- F1-Score (0.73):
+  - Combines precision and recall into a single metric, reflecting a balanced trade-off. The value of 0.73 highlights that the model maintains reasonable performance across all classes without overemphasizing one metric over another.
 
 ---
 
