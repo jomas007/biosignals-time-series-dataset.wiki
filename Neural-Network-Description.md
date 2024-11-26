@@ -206,7 +206,7 @@ Key hyperparameters optimized for this architecture:
 
 1. **LSTM layer**
     - Captures temporal dependencies in sequential data.
-    - LSTM units: 95 uni
+    - LSTM units: 95
 2. **Dropout LSTM**
     - Regularizes the model by preventing overfitting, randomly dropping 41.7% of connections.
     - Quantity: 0.417
