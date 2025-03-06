@@ -78,4 +78,28 @@ Computer vision can be applied to various functions, such as object identificati
 
 In general, object identification and recognition are among the main applications of computer vision. One well-known technique that utilizes image processing is template matching, where multiple patterns are stored in a system database and compared with input values. If a satisfactory coefficient is found, the corresponding element is returned. However, this method is highly susceptible to noise, perspective changes, distortions, lighting variations, and other factors that can affect recognition accuracy, as well as requiring system specialization for complex items with a large number of classes [7] [8] [9].
 
+In recent years, computer vision has been enhanced by the use of neural networks and artificial intelligence techniques, which allow for task automation and system specialization through training based on a large dataset of images and information [8].
+
+## Bibliography
+
+[1] P. A. TIPLER e G. MOSCA, “Física: para cientistas e engenheiros,” 6. ed. [S. l.]: Gen LTC, 2008. 
+
+[2] M. H. NUSSENSZVEIG, “Física Básica: Mecânica,” 4. ed. [S. l.]: Edgar Blucher, 2002. 
+
+[3] R. C. Gonzalez e R. C. Woods, “Processamento digital de imagens 3. ed.,” Pearson Prentice Hall, São Paulo, 2010. 
+
+[4] P. Mechanics, “How to Buy (and What's Inside) a Digital SLR Camera,” <https://br.pinterest.com/pin/7388786858545155/>, Acessado em Janeiro/2022. 
+
+[5] Infaimon, “CÁMARAS COLOR 3CCD,” <https://www.infaimon.com/enciclopedia-de-la-vision/camaras-color-3ccd/>, Acessado em Janeiro/2022. 
+
+[6] SketchFab, “Recovery Room 3D,” <https://sketchfab.com/3d-models/recovery-room-eaca09ed02ba401f8728113e17a2ce3b>, 2016, acessado em agosto/2021.. 
+
+[7] S. Khan e H. Rahmani, “A Guide to Convolutional Neural Networks for Computer Vision,” Morgan & Claypool, 2018. 
+
+[8] R. Szeliski, “Computer Vision: Algorithms and Applications,” Springer, 2011. 
+
+[9] I. Goodfellow, “Deep Learning,” The Mit Press, 2016. 
+
+
+
 
