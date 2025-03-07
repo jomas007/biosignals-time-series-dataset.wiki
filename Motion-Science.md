@@ -25,7 +25,7 @@ In general, when analyzing a movement, the interactions occurring over a given p
 The decomposition of the trajectory from the observer’s perspective is one of the key aspects studied and applied in various engineering solutions that utilize natural and/or artificial vision. However, the trajectory is considered relative and depends on the spatial relationship of the observer. In other words, different observers may perceive the same movement differently, as illustrated in Figure 1.
 
 <div align="center">
-  <img src="" alt="img1" width="400"/>
+  <img src="https://github.com/jomas007/biosignals-time-series-dataset/blob/main/images/motion_science_imgs/Imagem1png.png" alt="img1" width="400"/>
   <p>Figure 1 - Different Perspectives on the Same Trajectory.</p>
 </div>
 
@@ -42,7 +42,7 @@ Traditional digital cameras that use visible light rely on color channels to dig
 In these systems, each sensor unit is called a pixel, and its quantity directly affects the representation or resolution of the acquired scene. In other words, the larger and denser a camera’s pixel matrix, the higher the definition of the resulting digital image. In Figure 2 (adapted by the author from [3] [4] [5]), a breakdown of the digital camera acquisition process is illustrated up to its corresponding two-dimensional (2D) pixel matrix. This figure also demonstrates the effect of increasing the number of pixels in a camera, where for each additional pixel, the digital representation of a circle becomes more accurate, sharp, and well-defined.
 
 <div align="center">
-  <img src="" alt="img2" width="400"/>
+  <img src="https://github.com/jomas007/biosignals-time-series-dataset/blob/main/images/motion_science_imgs/Imagem2.png" alt="img2" width="400"/>
   <p>Figure 2 - Digital Image Acquisition.</p>
 </div>
 
@@ -57,7 +57,7 @@ For a camera to capture elements of interest in a scene, it is necessary to cons
 As illustrated in Item A of Figure 3 (assembled by the author based on [6]), the partial representation created by the camera’s field of view excludes certain elements and objects present in the scene. In the process of representation through an observed image, it is also essential to note that even if an object is within the field of view, it may not necessarily be fully represented. This is the case with the equipment illustrated in Item B of Figure 3: within the field of view, it is displayed in a frontal position (Item C); however, the lateral elements of the device (Item D) cannot be visualized unless the camera changes position or the equipment undergoes rotation.
 
 <div align="center">
-  <img src="" alt="img3" width="400"/>
+  <img src="https://github.com/jomas007/biosignals-time-series-dataset/blob/main/images/motion_science_imgs/Imagem3.png" alt="img3" width="400"/>
   <p>Figure 3 - Illustration of the limited representation of a scene by a camera.</p>
 </div>
 
@@ -72,8 +72,8 @@ Computer Vision and Image Processing are interconnected, as both aim to represen
 Computer vision can be applied to various functions, such as object identification, feature extraction, element classification, biometric data collection, and a wide range of other applications across multiple industries, including robotics, medicine, autonomous transportation, the legal sector, and aerospace, among others. As illustrated in Figure 4, basic examples of image segmentation are presented, ranging from traditional image processing methods for line detection (circles in the eye and road markings) to more advanced computer vision applications (segmented vision in an autonomous vehicle and facial identification for person recognition).
 
 <div align="center">
-  <img src="Figure 4 - Examples of Image Processing and Computer Vision" alt="img3" width="400"/>
-  <p>Figure 3 - Illustration of the limited representation of a scene by a camera.</p>
+  <img src="https://github.com/jomas007/biosignals-time-series-dataset/blob/main/images/motion_science_imgs/Imagem4.png" alt="img4" width="400"/>
+  <p>Figure 4 - Examples of Image Processing and Computer Vision.</p>
 </div>
 
 In general, object identification and recognition are among the main applications of computer vision. One well-known technique that utilizes image processing is template matching, where multiple patterns are stored in a system database and compared with input values. If a satisfactory coefficient is found, the corresponding element is returned. However, this method is highly susceptible to noise, perspective changes, distortions, lighting variations, and other factors that can affect recognition accuracy, as well as requiring system specialization for complex items with a large number of classes [7] [8] [9].
